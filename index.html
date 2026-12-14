@@ -11,17 +11,17 @@
   <meta property="og:url" content="https://tamilrajs89.github.io/ai-raj-hub/" />
   <meta name="theme-color" content="#0f172a" />
 
-  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <style>
     :root {
       --navy: #0f172a;
-      --navy-light: #1e293b;
+      --navy-2: #1e293b;
       --gold: #eab308;
+      --gold-light: #fef08a;
       --gold-dark: #ca8a04;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -32,88 +32,105 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Noto Sans Telugu, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; overflow-x: hidden; }
 
-    /* Header */
+    /* Header (No visible Admin button) */
     .header {
       background: var(--navy);
       color: #fff;
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.22);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-logo {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, #facc15, #ca8a04);
       color: var(--navy); font-weight: 900; font-size: 18px;
       display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(250, 204, 21, 0.35);
     }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-    .sync-badge { font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .brand-title { font-size: 17px; font-weight: 800; }
+    .sync-badge { font-size: 11.5px; color: #cbd5e1; margin-top: 1px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-btn {
+      background: #1e293b; color: #fff; border: 1px solid #334155;
+      padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .icon-circle {
+      position: relative; width: 36px; height: 36px; border-radius: 50%;
+      background: #1e293b; border: 1px solid #334155; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer;
+    }
+    .fav-count {
+      position: absolute; top: -4px; right: -4px; background: var(--gold); color: var(--navy);
+      font-size: 10px; font-weight: 900; width: 17px; height: 17px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
 
     /* Install Banner */
     .install-bar {
-      background: #fefce8;
-      border-bottom: 1px solid #fde047;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: #fefce8; border-bottom: 1px solid #fde047;
+      padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .install-text { font-size: 12.5px; color: var(--navy); font-weight: 600; line-height: 1.3; }
+    .install-text { font-size: 12px; color: var(--navy); font-weight: 600; line-height: 1.35; }
     .install-btn {
       background: var(--navy); color: #facc15; border: none;
-      padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 12.5px;
-      white-space: nowrap; cursor: pointer;
+      padding: 8px 13px; border-radius: 9px; font-weight: 800; font-size: 12px; white-space: nowrap; cursor: pointer;
     }
+
+    /* Search Bar */
+    .search-wrap { padding: 10px 14px 2px; }
+    .search-input {
+      width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      background: #fff; font-size: 13.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--navy); }
 
     /* Hero Banner */
     .hero {
-      margin: 14px;
+      margin: 12px 14px;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+      color: #fff; border-radius: 18px; padding: 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
     .hero-tag {
       display: inline-block; background: var(--gold); color: var(--navy);
-      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+      font-size: 10.5px; font-weight: 900; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
     }
-    .hero h1 { font-size: 20px; line-height: 1.35; margin-bottom: 8px; }
-    .hero p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+    .hero h1 { font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
+    .hero p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 14px; }
     .hero-btn {
       background: #fff; color: var(--navy); border: none;
-      padding: 10px 18px; border-radius: 25px; font-weight: 800; font-size: 13.5px; cursor: pointer;
+      padding: 9px 18px; border-radius: 25px; font-weight: 800; font-size: 13px; cursor: pointer;
     }
 
-    /* Categories & Budget Filters */
-    .section { padding: 8px 14px; }
+    /* Categories & Filters */
+    .section { padding: 6px 14px; }
     .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .section-head h2 { font-size: 16px; font-weight: 800; }
-    .link-btn { background: none; border: none; color: var(--gold-dark); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .section-head h2 { font-size: 15.5px; font-weight: 800; }
+    .link-btn { background: none; border: none; color: var(--gold-dark); font-weight: 800; font-size: 12.5px; cursor: pointer; }
 
-    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .cat-card {
       background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
       padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.2s;
     }
-    .cat-card.active { border-color: var(--navy); background: #eff6ff; }
-    .cat-icon { font-size: 22px; margin-bottom: 4px; }
-    .cat-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+    .cat-card.active { border-color: var(--navy); background: #eff6ff; box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
+    .cat-icon { font-size: 21px; margin-bottom: 3px; }
+    .cat-name { font-size: 11.5px; font-weight: 800; color: var(--navy); }
 
-    .budget-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .budget-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
     .budget-row::-webkit-scrollbar { display: none; }
     .chip {
-      background: #fff; border: 1px solid var(--border); padding: 7px 14px;
-      border-radius: 20px; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+      background: #fff; border: 1px solid #cbd5e1; padding: 6px 13px;
+      border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
     .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
@@ -121,61 +138,46 @@
     .prop-list { display: flex; flex-direction: column; gap: 16px; }
     .prop-card {
       background: #fff; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.06);
     }
     .prop-card.highlighted { border: 2.5px solid var(--gold); box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25); }
 
-    /* Media Frame - No Cropping (contain) + 3s Slider */
     .media-box {
-      position: relative;
-      width: 100%;
-      height: 240px;
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: relative; width: 100%; height: 245px; background: #0f172a;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .media-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #0f172a;
-      transition: opacity 0.4s ease;
-    }
-    .media-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    .media-box img { width: 100%; height: 100%; object-fit: contain; background: #0f172a; }
+    .media-box iframe { width: 100%; height: 100%; border: none; }
+
     .badge-left {
-      position: absolute; top: 10px; left: 10px;
-      background: rgba(255,255,255,0.95); color: var(--green);
-      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; z-index: 5;
+      position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.95);
+      color: var(--green); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; z-index: 5;
     }
     .badge-right {
-      position: absolute; top: 10px; right: 10px;
-      background: var(--gold); color: var(--navy);
-      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; z-index: 5;
+      position: absolute; top: 10px; right: 10px; background: var(--gold);
+      color: var(--navy); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; z-index: 5;
     }
     .slide-indicator {
-      position: absolute; bottom: 8px; right: 10px;
-      background: rgba(15, 23, 42, 0.8); color: #facc15;
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px; z-index: 5;
+      position: absolute; bottom: 8px; right: 10px; background: rgba(15, 23, 42, 0.85);
+      color: #facc15; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px; z-index: 5;
     }
     .media-toggle-btn {
-      position: absolute; bottom: 8px; left: 10px;
-      background: #dc2626; color: #fff; border: none;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px; cursor: pointer; z-index: 5;
+      position: absolute; bottom: 8px; left: 10px; background: #dc2626; color: #fff;
+      border: none; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 12px; cursor: pointer; z-index: 5;
     }
 
     .prop-body { padding: 14px; }
-    .prop-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .prop-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .prop-title { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .fav-heart {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 50%;
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .prop-loc { font-size: 12.5px; color: var(--muted); margin-bottom: 9px; }
     .prop-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .prop-tag {
-      background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 8px;
+      background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
     }
     .prop-footer {
       display: flex; align-items: center; justify-content: space-between;
@@ -186,99 +188,116 @@
     .card-actions { display: flex; gap: 6px; }
     .btn-share {
       background: #dcfce7; color: #15803d; border: 1px solid #86efac;
-      padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      padding: 8px 11px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
     .btn-details {
       background: var(--navy); color: #fff; border: none;
-      padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
 
-    /* Forms & Inputs */
-    .form-card {
-      background: #fff; border-radius: 16px; padding: 16px;
-      border: 1px solid var(--border); margin-top: 10px;
-    }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    /* Forms */
+    .form-card { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-top: 8px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; color: var(--navy); }
     .form-control {
       width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 14px; outline: none; background: #fff;
+      border-radius: 10px; font-size: 13.5px; outline: none; background: #fff;
     }
     .form-control:focus { border-color: var(--navy); }
     .btn-primary {
       width: 100%; background: var(--navy); color: #facc15; border: none;
-      padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer;
+      padding: 12px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .btn-ai {
       width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-      border: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      cursor: pointer; margin-top: 6px;
+      border: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 6px;
     }
 
     .preview-strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; }
-    .preview-item { position: relative; width: 70px; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; flex-shrink: 0; }
+    .preview-item { position: relative; width: 68px; height: 68px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; flex-shrink: 0; }
     .preview-item img { width: 100%; height: 100%; object-fit: contain; background: #0f172a; }
     .preview-del {
       position: absolute; top: 2px; right: 2px; background: rgba(220,38,38,0.9);
       color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (4 Clean Public Tabs + Discreet Admin Dot) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #fff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px; z-index: 150;
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 34px;
+      padding: 6px 4px; z-index: 150; box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
     }
     .nav-item {
       background: none; border: none; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 3px;
-      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; padding: 4px 0;
+      font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; padding: 4px 0;
     }
     .nav-item.active { color: var(--navy); }
     .nav-icon { font-size: 18px; }
+    .secret-dot {
+      background: none; border: none; color: #cbd5e1; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75);
       display: none; align-items: flex-end; justify-content: center; z-index: 300;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: #fff; width: 100%; max-width: 540px; max-height: 90vh;
-      border-radius: 22px 22px 0 0; padding: 18px; overflow-y: auto;
+      background: #fff; width: 100%; max-width: 560px; max-height: 92vh;
+      border-radius: 22px 22px 0 0; padding: 16px; overflow-y: auto;
     }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+      padding-bottom: 11px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
     }
     .close-btn {
       background: #fee2e2; color: #dc2626; border: none;
-      padding: 6px 12px; border-radius: 8px; font-weight: 800; cursor: pointer;
+      padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
 
-    /* Admin Controls */
-    .admin-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
+    /* Professional Admin Dashboard Styling */
+    .admin-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      padding: 10px; border-radius: 12px; text-align: center;
+    }
+    .stat-num { font-size: 18px; font-weight: 900; color: #facc15; }
+    .stat-lbl { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
+    .admin-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .admin-tabs::-webkit-scrollbar { display: none; }
     .admin-tab {
-      background: #f1f5f9; border: none; padding: 8px 14px; border-radius: 20px;
-      font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
+      background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px 13px; border-radius: 20px;
+      font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; color: #334155;
     }
-    .admin-tab.active { background: var(--navy); color: #fff; }
-    .admin-prop-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      margin-bottom: 10px; background: #f8fafc;
+    .admin-tab.active { background: var(--navy); color: #facc15; border-color: var(--navy); }
+
+    .admin-prop-card {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 14px;
+      padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .admin-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .admin-prop-top { display: flex; gap: 10px; align-items: center; }
+    .admin-thumb {
+      width: 58px; height: 58px; border-radius: 10px; object-fit: contain;
+      background: #0f172a; flex-shrink: 0; border: 1px solid #e2e8f0;
+    }
+    .admin-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
     .sm-btn {
       border: none; padding: 6px 11px; border-radius: 8px;
-      font-size: 12px; font-weight: 800; cursor: pointer; color: #fff;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; color: #fff;
     }
 
     /* Toast */
     .toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
       background: var(--navy); color: #facc15; padding: 10px 18px;
-      border-radius: 25px; font-size: 13px; font-weight: 800;
+      border-radius: 25px; font-size: 12.5px; font-weight: 800;
       box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 500; display: none; text-align: center;
     }
     .hidden { display: none !important; }
@@ -286,50 +305,54 @@
 </head>
 <body>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
-  <!-- Top Header -->
+  <!-- Header (No Admin button shown to customers; triple-tap AI logo to open Admin) -->
   <header class="header">
-    <div class="brand">
+    <div class="brand" onclick="handleSecretLogoTap()">
       <div class="brand-logo">AI</div>
       <div>
         <div class="brand-title">Ai Raj Hub</div>
-        <div id="syncStatus" class="sync-badge">🟡 Connecting Cloud...</div>
+        <div id="syncStatus" class="sync-badge">🟡 Syncing Cloud...</div>
       </div>
     </div>
-    <button onclick="openAdminGate()" style="background:#1e293b; color:#facc15; border:1px solid #334155; padding:7px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">
-      🔒 Admin
-    </button>
+    <div class="header-actions">
+      <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">English</button>
+      <button class="icon-circle" onclick="toggleSearchBox()">🔍</button>
+      <button class="icon-circle" onclick="toggleFavoritesFilter()">
+        ❤️ <span id="favBadge" class="fav-count">0</span>
+      </button>
+    </div>
   </header>
 
   <!-- Install App Banner -->
-  <div id="installBar" class="install-bar">
+  <div class="install-bar">
     <div class="install-text">📲 <strong>Ai Raj Hub Android App</strong><br>హోమ్ స్క్రీన్‌పై ఇన్‌స్టాల్ చేసుకోండి</div>
     <button class="install-btn" onclick="triggerInstallApp()">📲 Install App</button>
+  </div>
+
+  <!-- Search Input (Collapsible) -->
+  <div id="searchWrap" class="search-wrap hidden">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 ఏరియా, గజాలు, లేదా టైటిల్ ద్వారా వెతకండి..." oninput="renderPublicProperties()" />
   </div>
 
   <!-- TAB 1: HOME -->
   <main id="tab-home">
     <div class="hero">
       <span class="hero-tag">VERIFIED DEALS</span>
-      <h1>వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్</h1>
-      <p>5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్</p>
+      <h1 id="heroTitle">వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్</h1>
+      <p id="heroSub">5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్</p>
       <button class="hero-btn" onclick="switchTab('sell')">ప్రాపర్టీ లిస్ట్ చేయండి →</button>
     </div>
 
     <div class="section">
       <div class="section-head">
         <h2>ప్రాపర్టీ కేటగిరీలు</h2>
-        <button class="link-btn" onclick="filterCategory('ALL')">అన్నీ చూడండి (All)</button>
+        <button class="link-btn" onclick="resetAllFilters()">అన్నీ చూడండి (All)</button>
       </div>
 
       <div class="cat-grid">
-        <div class="cat-card active" data-cat="ALL" onclick="filterCategory('ALL', this)">
-          <div class="cat-icon">🏘️</div>
-          <div class="cat-name">అన్నీ (All)</div>
-        </div>
-        <div class="cat-card" data-cat="Open Plots" onclick="filterCategory('Open Plots', this)">
+        <div class="cat-card active" data-cat="Open Plots" onclick="filterCategory('Open Plots', this)">
           <div class="cat-icon">📐</div>
           <div class="cat-name">ఓపెన్ ప్లాట్స్</div>
         </div>
@@ -349,6 +372,10 @@
           <div class="cat-icon">🏪</div>
           <div class="cat-name">కమర్షియల్</div>
         </div>
+        <div class="cat-card" data-cat="New Ventures" onclick="filterCategory('New Ventures', this)">
+          <div class="cat-icon">🗺️</div>
+          <div class="cat-name">కొత్త వెంచర్లు</div>
+        </div>
       </div>
 
       <div class="budget-row">
@@ -360,24 +387,24 @@
       </div>
 
       <div class="section-head">
-        <h2>వెరిఫైడ్ ప్రాపర్టీలు</h2>
-        <span id="propCount" style="font-size:13px; font-weight:700; color:var(--gold-dark);">0 Properties</span>
+        <h2 id="listHeading">వెరిఫైడ్ ప్రాపర్టీలు</h2>
+        <span id="propCount" style="font-size:13px; font-weight:800; color:var(--gold-dark);">0 Properties</span>
       </div>
 
       <div id="publicPropList" class="prop-list"></div>
     </div>
   </main>
 
-  <!-- TAB 2: SELL / ADD PROPERTY -->
+  <!-- TAB 2: SELL / ADD & EDIT PROPERTY -->
   <main id="tab-sell" class="section hidden">
-    <div class="form-card" id="propertyFormContainer">
+    <div class="form-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 id="formHeading" style="font-size:17px;">📢 కొత్త ప్రాపర్టీ అప్‌లోడ్ చేయండి</h2>
+        <h2 id="formHeading" style="font-size:16.5px;">📢 కొత్త ప్రాపర్టీ అప్‌లోడ్ చేయండి</h2>
         <button id="cancelEditBtn" class="close-btn hidden" onclick="resetPropertyForm()">Cancel Edit</button>
       </div>
 
       <div class="form-group">
-        <label>ప్రాపర్టీ టైటిల్ (ఉదా: 200 గజాల ఓపెన్ ప్లాట్ - హన్మకొండ) *</label>
+        <label>ప్రాపర్టీ టైటిల్ (ఉదా: Warangal, వరంగల్ — 200 గజాలు ఓపెన్ ప్లాట్స్) *</label>
         <input type="text" id="propTitle" class="form-control" placeholder="టైటిల్ రాయండి..." />
       </div>
 
@@ -390,22 +417,44 @@
             <option value="Flats">ఫ్లాట్స్ (Flats)</option>
             <option value="Agriculture">వ్యవసాయ భూమి (Agriculture)</option>
             <option value="Commercial">కమర్షియల్ (Commercial)</option>
+            <option value="New Ventures">కొత్త వెంచర్లు (New Ventures)</option>
           </select>
         </div>
         <div class="form-group">
-          <label>ధర (లక్షల్లో సంఖ్య - ఉదా: 45) *</label>
-          <input type="number" id="propPriceNum" class="form-control" placeholder="ఉదా: 45" />
+          <label>ధర (లక్షల్లో సంఖ్య - ఉదా: 34.56) *</label>
+          <input type="number" step="0.01" id="propPriceNum" class="form-control" placeholder="ఉదా: 34.56" />
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
-          <label>విస్తీర్ణం (ఉదా: 200 గజాలు / 2 ఎకరాలు)</label>
+          <label>విస్తీర్ణం (ఉదా: 200 గజాలు)</label>
           <input type="text" id="propArea" class="form-control" placeholder="200 గజాలు" />
         </div>
         <div class="form-group">
           <label>లొకేషన్ (ఏరియా / మండలం) *</label>
-          <input type="text" id="propLocation" class="form-control" placeholder="హన్మకొండ / వరంగల్" />
+          <input type="text" id="propLocation" class="form-control" placeholder="Warangal, వరంగల్" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label>ఫేసింగ్ / వాస్తు</label>
+          <select id="propFacing" class="form-control">
+            <option value="తూర్పు ఫేసింగ్ (East)">తూర్పు ఫేసింగ్ (East)</option>
+            <option value="పడమర ఫేసింగ్ (West)">పడమర ఫేసింగ్ (West)</option>
+            <option value="ఉత్తరం ఫేసింగ్ (North)">ఉత్తరం ఫేసింగ్ (North)</option>
+            <option value="దక్షిణం ఫేసింగ్ (South)">దక్షిణం ఫేసింగ్ (South)</option>
+            <option value="కార్నర్ బిట్ (Corner)">కార్నర్ బిట్ (Corner)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>సెటిల్‌మెంట్ ఆప్షన్</label>
+          <select id="propSettlement" class="form-control">
+            <option value="1-2-3 Installments">1-2-3 Installments</option>
+            <option value="Direct Owner Settlement">Direct Owner Settlement</option>
+            <option value="Bank Loan Available">Bank Loan Available</option>
+          </select>
         </div>
       </div>
 
@@ -434,7 +483,7 @@
 
       <div class="form-group">
         <label>అదనపు వివరాలు / హైలైట్స్</label>
-        <textarea id="propDesc" class="form-control" rows="3" placeholder="క్లియర్ టైటిల్, 40 ఫీట్ల రోడ్డు, బ్యాంక్ లోన్ సౌకర్యం..."></textarea>
+        <textarea id="propDesc" class="form-control" rows="3" placeholder="క్లియర్ టైటిల్, 40 ఫీట్ల రోడ్డు, 100% వాస్తు..."></textarea>
       </div>
 
       <button id="savePropBtn" class="btn-primary" onclick="submitProperty()">🚀 ప్రాపర్టీ సబ్మిట్ చేయండి</button>
@@ -444,8 +493,8 @@
   <!-- TAB 3: REFERRAL -->
   <main id="tab-referral" class="section hidden">
     <div class="form-card">
-      <h2 style="font-size:18px; margin-bottom:8px;">🎁 10% రిఫరల్ పార్ట్‌నర్ ప్రోగ్రామ్</h2>
-      <p style="font-size:13.5px; color:#334155; line-height:1.5; margin-bottom:12px;">
+      <h2 style="font-size:17px; margin-bottom:8px;">🎁 10% రిఫరల్ పార్ట్‌నర్ ప్రోగ్రామ్</h2>
+      <p style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
         మీకు తెలిసిన బయ్యర్లు లేదా ఓనర్లను <strong>Ai Raj Hub</strong> ద్వారా పరిచయం చేయండి. డీల్ పూర్తయిన వెంటనే సర్వీస్ ఛార్జీలో <strong>10% కమీషన్</strong> నేరుగా మీ ఖాతాలోకి పొందండి.
       </p>
       <a href="https://wa.me/919700924018?text=నమస్తే%20Ai%20Raj%20Hub%2C%20నేను%2010%25%20రిఫరల్%20పార్ట్‌నర్‌గా%20చేరాలనుకుంటున్నాను." target="_blank" style="display:block; text-align:center; background:#16a34a; color:#fff; padding:12px; border-radius:12px; text-decoration:none; font-weight:800;">
@@ -457,65 +506,105 @@
   <!-- TAB 4: DEMO & SERVICES -->
   <main id="tab-services" class="section hidden">
     <div class="form-card">
-      <h2 style="font-size:18px; margin-bottom:8px;">🎬 Ai Raj Digital Studio — ప్రమోషన్ ప్యాకేజీలు</h2>
+      <h2 style="font-size:17px; margin-bottom:8px;">🎬 Ai Raj Digital Studio — ప్రమోషన్ ప్యాకేజీలు</h2>
       <p style="font-size:13px; color:#475569; margin-bottom:12px;">మీ వెంచర్ లేదా ప్రాపర్టీ వేగంగా అమ్ముడుపోవడానికి 4K పోస్టర్లు, AI వీడియో యాడ్స్ & బల్క్ వాట్సాప్ మార్కెటింగ్:</p>
-      <ul style="font-size:13.5px; line-height:1.8; padding-left:18px; margin-bottom:14px;">
-        <li><strong>Starter Pack (₹499):</strong> 4K డిజిటల్ పోస్టర్ + Ai Raj Hub వెరిఫైడ్ లిస్టింగ్</li>
-        <li><strong>Pro Video Pack (₹1,499):</strong> AI వాయిస్ ఓవర్ 10-సెకన్ల ప్రోమో వీడియో + పోస్టర్</li>
-        <li><strong>Venture Boost (₹4,999):</strong> కంప్లీట్ బ్రాండింగ్, YouTube & Instagram ప్రమోషన్</li>
-      </ul>
-      <a href="https://wa.me/919700924018?text=నమస్తే%20Ai%20Raj%20Digital%20Studio%2C%20నా%20ప్రాపర్టీ%20ప్రమోషన్%20ప్యాకేజీ%20వివరాలు%20కావాలి." target="_blank" style="display:block; text-align:center; background:var(--navy); color:#facc15; padding:12px; border-radius:12px; text-decoration:none; font-weight:800;">
+      <div id="servicePackagesList"></div>
+      <a href="https://wa.me/919700924018?text=నమస్తే%20Ai%20Raj%20Digital%20Studio%2C%20నా%20ప్రాపర్టీ%20ప్రమోషన్%20ప్యాకేజీ%20వివరాలు%20కావాలి." target="_blank" style="display:block; text-align:center; background:var(--navy); color:#facc15; padding:12px; border-radius:12px; text-decoration:none; font-weight:800; margin-top:12px;">
         📞 ప్రమోషన్ బుక్ చేయండి
       </a>
     </div>
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (Discreet dot on far right for Admin) -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>హోమ్</button>
     <button class="nav-item" onclick="switchTab('sell', this)"><span class="nav-icon">📢</span>అమ్మండి</button>
     <button class="nav-item" onclick="switchTab('referral', this)"><span class="nav-icon">🎁</span>10% రిఫరల్</button>
     <button class="nav-item" onclick="switchTab('services', this)"><span class="nav-icon">🎬</span>డెమో & సర్వీస్</button>
-    <button class="nav-item" onclick="openAdminGate()"><span class="nav-icon">🔒</span>అడ్మిన్</button>
+    <button class="secret-dot" onclick="openAdminGate()" aria-label="Menu">•</button>
   </nav>
 
-  <!-- ADMIN PIN MODAL (Uses type="tel" to stop Chrome password popup) -->
+  <!-- ADMIN PIN MODAL -->
   <div id="pinModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>🔐 Admin Access PIN</h3>
+        <h3>🔐 Admin Control Access</h3>
         <button class="close-btn" onclick="closeModal('pinModal')">✕ Close</button>
       </div>
       <div class="form-group">
         <label>4-అంకెల Admin PIN ఎంటర్ చేయండి:</label>
         <input type="tel" id="adminPinInput" maxlength="4" autocomplete="off" inputmode="numeric" class="form-control" style="font-size:22px; text-align:center; letter-spacing:8px;" placeholder="••••" />
       </div>
-      <button class="btn-primary" onclick="verifyAdminPin()">🔓 Unlock Admin Panel</button>
+      <button class="btn-primary" onclick="verifyAdminPin()">🔓 Unlock Dashboard</button>
     </div>
   </div>
 
-  <!-- ADMIN CONTROL MODAL -->
+  <!-- PROFESSIONAL ADMIN DASHBOARD MODAL -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>⚙️ Ai Raj Hub — Admin Control</h3>
+        <div>
+          <h3 style="font-size:16.5px;">⚙️ Ai Raj Hub — Admin Control</h3>
+          <div style="font-size:11.5px; color:#16a34a; font-weight:700;">🟢 Cloud & Gemini AI Connected</div>
+        </div>
         <button class="close-btn" onclick="closeModal('adminModal')">✕ Close Admin</button>
       </div>
 
+      <!-- Summary Stats -->
+      <div class="admin-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl">మొత్తం ప్రాపర్టీలు</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statLive" style="color:#4ade80;">0</div>
+          <div class="stat-lbl">🟢 ON (Live)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statHidden" style="color:#f87171;">0</div>
+          <div class="stat-lbl">🔴 OFF (Hidden)</div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('manage', this)">📋 Properties (ON/OFF & Edit)</button>
+        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">🎬 Demo & Pricing</button>
         <button class="admin-tab" onclick="switchAdminTab('cloud', this)">🔥 Cloud & AI Keys</button>
       </div>
 
-      <!-- Admin Sub-Tab 1: Manage Properties -->
+      <!-- Sub-Tab 1: Manage Properties -->
       <div id="admin-sub-manage">
-        <button class="btn-primary" style="margin-bottom:12px;" onclick="closeModal('adminModal'); resetPropertyForm(); switchTab('sell');">
-          ➕ కొత్త ప్రాపర్టీ యాడ్ చేయండి
-        </button>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn-primary" style="flex:2;" onclick="closeModal('adminModal'); resetPropertyForm(); switchTab('sell');">
+            ➕ కొత్త ప్రాపర్టీ యాడ్ చేయండి
+          </button>
+          <button class="btn-primary" style="flex:1; background:#2563eb; color:#fff; font-size:12.5px;" onclick="loadDemoProperties(true)">
+            🔄 Reset Demos
+          </button>
+        </div>
         <div id="adminPropList"></div>
       </div>
 
-      <!-- Admin Sub-Tab 2: Cloud & AI Settings -->
+      <!-- Sub-Tab 2: Demo & Pricing Editor -->
+      <div id="admin-sub-pricing" class="hidden">
+        <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">డెమో & సర్వీస్ ట్యాబ్‌లో కనిపించే ప్యాకేజీ ధరలను ఇక్కడ మార్చుకోవచ్చు:</p>
+        <div class="form-group">
+          <label>Starter Pack (₹):</label>
+          <input type="text" id="pkg1Price" class="form-control" value="₹499" />
+        </div>
+        <div class="form-group">
+          <label>Pro Video Pack (₹):</label>
+          <input type="text" id="pkg2Price" class="form-control" value="₹1,499" />
+        </div>
+        <div class="form-group">
+          <label>Venture Boost (₹):</label>
+          <input type="text" id="pkg3Price" class="form-control" value="₹4,999" />
+        </div>
+        <button class="btn-primary" onclick="saveServicePackages()">💾 ప్యాకేజీ ధరలు సేవ్ చేయండి</button>
+      </div>
+
+      <!-- Sub-Tab 3: Cloud & AI Keys -->
       <div id="admin-sub-cloud" class="hidden">
         <div style="background:#fefce8; border:1px solid #fde047; padding:12px; border-radius:12px; margin-bottom:12px;">
           <h4 style="margin-bottom:8px;">🔥 1. Firebase Live Sync</h4>
@@ -534,7 +623,7 @@
           <h4 style="margin-bottom:8px;">🤖 2. Gemini AI Document Reader Key</h4>
           <div class="form-group">
             <label>Gemini API Key:</label>
-            <input type="text" id="cfgGeminiKey" class="form-control" placeholder="AIzaSy..." />
+            <input type="text" id="cfgGeminiKey" class="form-control" />
           </div>
           <button class="btn-primary" style="background:#eab308; color:#0f172a;" onclick="saveGeminiConfig()">💾 Save Gemini AI Key</button>
         </div>
@@ -542,20 +631,17 @@
     </div>
   </div>
 
-  <!-- INSTALL HELP MODAL (Fix for missing browser prompt) -->
+  <!-- INSTALL HELP MODAL -->
   <div id="installHelpModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
         <h3>📲 Ai Raj Hub యాప్ ఇన్‌స్టాల్ గైడ్</h3>
         <button class="close-btn" onclick="closeModal('installHelpModal')">✕ Close</button>
       </div>
-      <p style="font-size:14px; line-height:1.7; color:#1e293b; margin-bottom:14px;">
-        మీ ఫోన్ హోమ్ స్క్రీన్‌పై <strong>Ai Raj Hub</strong> యాప్‌ను ఇన్‌స్టాల్ చేసుకోవడానికి కింది 3 చిన్న స్టెప్స్ చేయండి:
-      </p>
       <ol style="font-size:14px; line-height:1.9; padding-left:20px; color:#0f172a; margin-bottom:16px;">
         <li>పైన కుడివైపు మూలలో ఉన్న <strong>⋮ (3 చుక్కల Chrome మెనూ)</strong> నొక్కండి.</li>
-        <li>మెనూలో <strong>"Add to Home screen"</strong> లేదా <strong>"Install app"</strong> ఆప్షన్ ఎంచుకోండి.</li>
-        <li>వచ్చిన పాప్-అప్‌లో <strong>Install / Add</strong> నొక్కండి — వెంటనే మీ ఫోన్‌లో యాప్ ఐకాన్ వస్తుంది!</li>
+        <li>మెనూలో <strong>"Add to Home screen"</strong> లేదా <strong>"Install app"</strong> ఎంచుకోండి.</li>
+        <li>వచ్చిన పాప్-అప్‌లో <strong>Install / Add</strong> నొక్కండి — వెంటనే మీ ఫోన్ స్క్రీన్‌పై యాప్ ఐకాన్ వస్తుంది!</li>
       </ol>
       <button class="btn-primary" onclick="closeModal('installHelpModal')">సరే, అర్థమైంది 👍</button>
     </div>
@@ -565,7 +651,7 @@
   <div id="detailsModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="detTitle">Property Details</h3>
+        <h3 id="detTitle" style="font-size:16px;">Property Details</h3>
         <button class="close-btn" onclick="closeModal('detailsModal')">✕ Close</button>
       </div>
       <div id="detBody"></div>
@@ -574,22 +660,113 @@
 
   <script>
     // ==========================================
-    // 1. DEFAULT CREDENTIALS & STATE
+    // 1. DEFAULT KEYS & DEMO DATA (EDITABLE)
     // ==========================================
     const DEFAULT_FB_API_KEY = "AIzaSyCx_qpspJB1H6qBctzfpyiBibtC99nF4_k";
     const DEFAULT_FB_PROJECT_ID = "ai-raj-hub";
+    const DEFAULT_GEMINI_KEY = "AIzaSyCI8la1gzKb0jgIT--XbBxej1auEHo5I58";
     const ADMIN_PIN = "1988";
+
+    // Helper to create crisp 4K-style SVG demo posters (replaceable via Edit)
+    function makePosterSvg(bg1, bg2, badge, title, sub1, sub2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="800" height="450" fill="url(#g)"/>
+        <rect x="24" y="24" width="752" height="402" rx="22" fill="none" stroke="#facc15" stroke-width="4"/>
+        <rect x="50" y="48" width="250" height="36" rx="18" fill="#facc15"/>
+        <text x="175" y="72" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">${badge}</text>
+        <text x="400" y="185" font-family="sans-serif" font-size="38" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+        <text x="400" y="245" font-family="sans-serif" font-size="26" font-weight="bold" fill="#facc15" text-anchor="middle">${sub1}</text>
+        <text x="400" y="305" font-family="sans-serif" font-size="21" fill="#e2e8f0" text-anchor="middle">${sub2}</text>
+        <text x="400" y="385" font-family="sans-serif" font-size="18" font-weight="bold" fill="#4ade80" text-anchor="middle">Ai Raj Hub • Call / WhatsApp: 9700924018</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEMO_PROPERTIES = [
+      {
+        id: "P214",
+        title: "Warangal, వరంగల్ — 200 గజాలు ఓపెన్ ప్లాట్స్",
+        category: "Open Plots",
+        priceNum: 34.56,
+        area: "200 గజాలు",
+        location: "Warangal, వరంగల్",
+        facing: "తూర్పు ఫేసింగ్ (East)",
+        settlement: "1-2-3 Installments",
+        ownerPhone: "9700924018",
+        youtubeUrl: "https://www.youtube.com/watch?v=LXb3EKWsInQ",
+        desc: "5-పాయింట్ లీగల్ వెరిఫికేషన్ పూర్తయిన క్లియర్ టైటిల్ ఓపెన్ ప్లాట్. 40 ఫీట్ల రోడ్డు, 100% వాస్తు & సులభమైన 1-2-3 ఇన్‌స్టాల్‌మెంట్ సౌకర్యం.",
+        photos: [
+          makePosterSvg("#0f172a", "#1e3a8a", "5-POINT VERIFIED PLOT", "200 గజాల ఓపెన్ ప్లాట్ — వరంగల్", "తూర్పు ఫేసింగ్ • ₹34.56 లక్షలు", "40 ఫీట్ల రోడ్డు • 1-2-3 Installments"),
+          makePosterSvg("#1e293b", "#065f46", "CLEAR TITLE & VASTU", "డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్ డీల్", "బ్యాంక్ లోన్ & రిజిస్ట్రేషన్ రెడీ", "సైట్ విజిట్ కోసం సంప్రదించండి")
+        ],
+        isActive: true,
+        createdAt: Date.now() - 1000
+      },
+      {
+        id: "P215",
+        title: "Hanamkonda — 3BHK ఇండిపెండెంట్ డూప్లెక్స్ హౌస్",
+        category: "Houses",
+        priceNum: 68.00,
+        area: "180 గజాలు",
+        location: "హన్మకొండ (Hanamkonda)",
+        facing: "తూర్పు ఫేసింగ్ (East)",
+        settlement: "Bank Loan Available",
+        ownerPhone: "9700924018",
+        youtubeUrl: "https://www.youtube.com/watch?v=LXb3EKWsInQ",
+        desc: "హన్మకొండ ప్రైమ్ లొకేషన్‌లో కొత్తగా నిర్మించిన 3BHK డూప్లెక్స్ ఇల్లు. కార్ పార్కింగ్, బోర్‌వెల్, మున్సిపల్ పర్మిషన్ మరియు 80% బ్యాంక్ లోన్ సదుపాయం.",
+        photos: [
+          makePosterSvg("#31102f", "#1e1b4b", "LUXURY DUPLEX HOUSE", "3BHK ఇండిపెండెంట్ హౌస్ — హన్మకొండ", "180 గజాలు • ₹68.00 లక్షలు", "కార్ పార్కింగ్ • 80% బ్యాంక్ లోన్"),
+          makePosterSvg("#0f172a", "#334155", "READY TO MOVE IN", "100% వాస్తు & ప్రీమియం ఫినిషింగ్", "మెయిన్ రోడ్డుకు అతి సమీపంలో", "నేరుగా ఓనర్‌తో మాట్లాడండి")
+        ],
+        isActive: true,
+        createdAt: Date.now() - 2000
+      },
+      {
+        id: "P216",
+        title: "Geesugonda, Warangal — 2 ఎకరాల వ్యవసాయ భూమి",
+        category: "Agriculture",
+        priceNum: 42.00,
+        area: "2 ఎకరాలు",
+        location: "గీసుకొండ, వరంగల్",
+        facing: "ఉత్తరం ఫేసింగ్ (North)",
+        settlement: "Direct Owner Settlement",
+        ownerPhone: "9700924018",
+        youtubeUrl: "",
+        desc: "ధరణి క్లియర్ పాస్‌బుక్ కలిగిన సారవంతమైన 2 ఎకరాల వ్యవసాయ భూమి. బోరు, కరెంట్ సౌకర్యం మరియు తారు రోడ్డు ఫేసింగ్.",
+        photos: [
+          makePosterSvg("#064e3b", "#0f172a", "DHARANI CLEAR TITLE", "2 ఎకరాల వ్యవసాయ భూమి — గీసుకొండ", "బోరు & కరెంట్ సదుపాయం • ₹42 లక్షలు", "రైతు బంధు & క్లియర్ పాస్‌బుక్")
+        ],
+        isActive: true,
+        createdAt: Date.now() - 3000
+      }
+    ];
 
     let allProperties = [];
     let currentCategory = "ALL";
     let currentMaxBudget = "ALL";
+    let showOnlyFavorites = false;
+    let favorites = JSON.parse(localStorage.getItem("arh_favs") || "[]");
     let uploadedPhotos = [];
     let editingPropertyId = null;
     let db = null;
     let deferredPrompt = null;
     let sliderIntervals = [];
+    let logoTapCount = 0;
+    let logoTapTimer = null;
 
-    // Dynamic PWA Manifest Injection (Fixes GitHub Pages subfolder install issue)
+    // Secret triple-tap on AI Logo opens Admin
+    function handleSecretLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
+      if (logoTapCount >= 3) {
+        logoTapCount = 0;
+        openAdminGate();
+      }
+    }
+
+    // Dynamic PWA Manifest for Install App
     (function setupDynamicManifest() {
       const manifest = {
         name: "Ai Raj Hub — Verified Real Estate",
@@ -628,15 +805,19 @@
     }
 
     // ==========================================
-    // 2. FIREBASE CLOUD CONNECTION
+    // 2. FIREBASE SYNC & DEMO INITIALIZATION
     // ==========================================
     function initFirebase() {
       const apiKey = localStorage.getItem("arh_fb_key") || DEFAULT_FB_API_KEY;
       const projectId = localStorage.getItem("arh_fb_proj") || DEFAULT_FB_PROJECT_ID;
+      const geminiKey = localStorage.getItem("arh_gemini_key") || DEFAULT_GEMINI_KEY;
 
+      localStorage.setItem("arh_gemini_key", geminiKey);
       document.getElementById("cfgFbApiKey").value = apiKey;
       document.getElementById("cfgFbProjectId").value = projectId;
-      document.getElementById("cfgGeminiKey").value = localStorage.getItem("arh_gemini_key") || "";
+      document.getElementById("cfgGeminiKey").value = geminiKey;
+      document.getElementById("favBadge").innerText = favorites.length;
+      renderServicePackages();
 
       try {
         if (!firebase.apps.length) {
@@ -650,33 +831,46 @@
         document.getElementById("syncStatus").innerHTML = "🟢 Live Cloud Synced";
         listenToLiveProperties();
       } catch (err) {
-        document.getElementById("syncStatus").innerHTML = "🔴 Offline Mode";
-        loadLocalFallback();
+        document.getElementById("syncStatus").innerHTML = "🟡 Local Mode";
+        loadDemoProperties(false);
       }
     }
 
     function listenToLiveProperties() {
       if (!db) return;
-      db.collection("properties").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+      db.collection("properties").onSnapshot(async (snapshot) => {
+        if (snapshot.empty && !localStorage.getItem("arh_demos_seeded")) {
+          localStorage.setItem("arh_demos_seeded", "1");
+          await loadDemoProperties(true);
+          return;
+        }
         allProperties = [];
         snapshot.forEach((doc) => {
           allProperties.push({ id: doc.id, ...doc.data() });
         });
+        allProperties.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         localStorage.setItem("arh_cached_props", JSON.stringify(allProperties));
         renderPublicProperties();
         renderAdminProperties();
         checkSharedPropertyLink();
-      }, (err) => {
-        console.error(err);
-        loadLocalFallback();
+      }, () => {
+        loadDemoProperties(false);
       });
     }
 
-    function loadLocalFallback() {
-      const cached = localStorage.getItem("arh_cached_props");
-      allProperties = cached ? JSON.parse(cached) : [];
-      renderPublicProperties();
-      renderAdminProperties();
+    async function loadDemoProperties(pushToCloud) {
+      if (pushToCloud && db) {
+        showToast("⏳ డెమో పోస్టర్లు & వీడియో లోడ్ అవుతున్నాయి...");
+        for (const item of DEMO_PROPERTIES) {
+          const { id, ...data } = item;
+          await db.collection("properties").doc(id).set(data);
+        }
+        showToast("✅ 3 డెమో ప్రాపర్టీలు సిద్ధమయ్యాయి!");
+      } else {
+        allProperties = [...DEMO_PROPERTIES];
+        renderPublicProperties();
+        renderAdminProperties();
+      }
     }
 
     function saveFirebaseConfig() {
@@ -696,15 +890,13 @@
     }
 
     // ==========================================
-    // 3. YOUTUBE EMBED CONVERTER & 3s SLIDER
+    // 3. YOUTUBE EMBED & 3-SECOND AUTO SLIDER
     // ==========================================
     function getYoutubeEmbedUrl(url) {
       if (!url) return "";
-      let videoId = "";
       const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const match = url.match(regExp);
-      if (match && match[1]) videoId = match[1];
-      return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1` : "";
+      return (match && match[1]) ? `https://www.youtube.com/embed/${match[1]}?rel=0&modestbranding=1` : "";
     }
 
     function startSliders() {
@@ -723,7 +915,7 @@
           if (box.getAttribute("data-mode") === "video") return;
           idx = (idx + 1) % photos.length;
           if (imgEl) imgEl.src = photos[idx];
-          if (badgeEl) badgeEl.innerText = `📸 ${idx + 1}/${photos.length} (Auto 3s)`;
+          if (badgeEl) badgeEl.innerText = `📸 ${idx + 1}/${photos.length} (3s Auto)`;
         }, 3000);
 
         sliderIntervals.push(timer);
@@ -747,9 +939,9 @@
         const firstImg = photos[0] || "";
         box.innerHTML = `
           <span class="badge-left">✅ 5-Point Verified</span>
-          <span class="badge-right">🤝 1-2-3 Settlement</span>
+          <span class="badge-right">🤝 ${box.getAttribute("data-settlement") || "1-2-3 Settlement"}</span>
           ${firstImg ? `<img class="slide-img" src="${firstImg}" alt="Property" />` : `<div style="color:#facc15;font-weight:800;">Ai Raj Hub Property</div>`}
-          ${photos.length > 1 ? `<span class="slide-indicator">📸 1/${photos.length} (Auto 3s)</span>` : ""}
+          ${photos.length > 1 ? `<span class="slide-indicator">📸 1/${photos.length} (3s Auto)</span>` : ""}
           <button class="media-toggle-btn" onclick="toggleCardVideo('${propId}', '${embedUrl}')">▶️ వీడియో ప్లే</button>
         `;
         startSliders();
@@ -757,17 +949,24 @@
     }
 
     // ==========================================
-    // 4. PUBLIC RENDERING & CLICKABLE SHARE
+    // 4. PUBLIC RENDERING, FAVORITES & WHATSAPP SHARE
     // ==========================================
     function renderPublicProperties() {
       const container = document.getElementById("publicPropList");
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
       const activeList = allProperties.filter((p) => {
         if (p.isActive === false) return false;
+        if (showOnlyFavorites && !favorites.includes(p.id)) return false;
         if (currentCategory !== "ALL" && p.category !== currentCategory) return false;
         if (currentMaxBudget !== "ALL") {
           const price = Number(p.priceNum || 0);
           if (currentMaxBudget === 999 && price <= 85) return false;
           if (currentMaxBudget !== 999 && price > currentMaxBudget) return false;
+        }
+        if (q) {
+          const hay = `${p.title} ${p.location} ${p.area} ${p.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
@@ -775,7 +974,7 @@
       document.getElementById("propCount").innerText = `${activeList.length} Properties`;
 
       if (activeList.length === 0) {
-        container.innerHTML = `<div class="form-card" style="text-align:center; color:#64748b;">ప్రస్తుతం ఈ కేటగిరీలో ప్రాపర్టీలు లేవు.</div>`;
+        container.innerHTML = `<div class="form-card" style="text-align:center; color:#64748b;">ఈ ఫిల్టర్‌లో ప్రాపర్టీలు లేవు. "అన్నీ చూడండి (All)" నొక్కండి.</div>`;
         return;
       }
 
@@ -784,6 +983,7 @@
         const embedUrl = getYoutubeEmbedUrl(p.youtubeUrl);
         const hasPhotos = photos.length > 0;
         const startWithVideo = !hasPhotos && embedUrl;
+        const isFav = favorites.includes(p.id);
 
         let mediaHtml = "";
         if (startWithVideo) {
@@ -791,26 +991,30 @@
         } else if (hasPhotos) {
           mediaHtml = `
             <img class="slide-img" src="${photos[0]}" alt="${p.title}" />
-            ${photos.length > 1 ? `<span class="slide-indicator">📸 1/${photos.length} (Auto 3s)</span>` : ""}
+            ${photos.length > 1 ? `<span class="slide-indicator">📸 1/${photos.length} (3s Auto)</span>` : ""}
             ${embedUrl ? `<button class="media-toggle-btn" onclick="toggleCardVideo('${p.id}', '${embedUrl}')">▶️ వీడియో ప్లే</button>` : ""}
           `;
         } else {
-          mediaHtml = `<div style="color:#facc15; font-size:20px; font-weight:800;">📐 ${p.category || "Verified Property"}</div>`;
+          mediaHtml = `<div style="color:#facc15; font-size:18px; font-weight:800;">📐 ${p.category || "Verified Property"}</div>`;
         }
 
         return `
           <div class="prop-card" id="card-${p.id}">
-            <div class="media-box" id="media-box-${p.id}" data-mode="${startWithVideo ? 'video' : 'photo'}" data-photos='${JSON.stringify(photos)}'>
+            <div class="media-box" id="media-box-${p.id}" data-mode="${startWithVideo ? 'video' : 'photo'}" data-settlement="${p.settlement || '1-2-3 Settlement'}" data-photos='${JSON.stringify(photos)}'>
               <span class="badge-left">✅ 5-Point Verified</span>
-              <span class="badge-right">🤝 1-2-3 Settlement</span>
+              <span class="badge-right">🤝 ${p.settlement || "1-2-3 Settlement"}</span>
               ${mediaHtml}
             </div>
             <div class="prop-body">
-              <div class="prop-title">${p.title}</div>
+              <div class="prop-top-row">
+                <div class="prop-title">${p.title}</div>
+                <button class="fav-heart" onclick="toggleFavorite('${p.id}')">${isFav ? "❤️" : "🤍"}</button>
+              </div>
               <div class="prop-loc">📍 ${p.location || "Warangal"} • Clear Title</div>
               <div class="prop-tags">
                 <span class="prop-tag">🏷️ ${p.category}</span>
                 ${p.area ? `<span class="prop-tag">📏 ${p.area}</span>` : ""}
+                ${p.facing ? `<span class="prop-tag">🧭 ${p.facing}</span>` : ""}
               </div>
               <div class="prop-footer">
                 <div>
@@ -830,27 +1034,55 @@
       startSliders();
     }
 
+    function toggleFavorite(propId) {
+      if (favorites.includes(propId)) {
+        favorites = favorites.filter(id => id !== propId);
+      } else {
+        favorites.push(propId);
+        showToast("❤️ Saved list లోకి చేర్చబడింది!");
+      }
+      localStorage.setItem("arh_favs", JSON.stringify(favorites));
+      document.getElementById("favBadge").innerText = favorites.length;
+      renderPublicProperties();
+    }
+
+    function toggleFavoritesFilter() {
+      showOnlyFavorites = !showOnlyFavorites;
+      document.getElementById("listHeading").innerText = showOnlyFavorites ? "❤️ మీరు సేవ్ చేసిన ప్రాపర్టీలు" : "వెరిఫైడ్ ప్రాపర్టీలు";
+      renderPublicProperties();
+    }
+
+    function toggleSearchBox() {
+      const box = document.getElementById("searchWrap");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) document.getElementById("searchInput").focus();
+    }
+
+    // Matches your exact WhatsApp format in video (0:18)
     function shareProperty(propId) {
       const p = allProperties.find(x => x.id === propId);
       if (!p) return;
 
-      // Direct clickable URL to this exact property in website
       const baseUrl = window.location.href.split('?')[0];
       const directLink = `${baseUrl}?prop=${encodeURIComponent(p.id)}`;
+      const photoCount = (p.photos || []).length;
 
       const shareMsg =
-`${directLink}
+`🏡 *Ai Raj Hub — Verified Property*
 
-🏡 *${p.title}*
+📌 *${p.title}*
 📍 లొకేషన్: ${p.location}
-📏 విస్తీర్ణం: ${p.area || 'వివరాలకు క్లిక్ చేయండి'}
-💰 ధర: ₹${p.priceNum} లక్షలు (Direct Owner Deal)
-✅ 5-Point Legal Verified — Ai Raj Hub
+📏 విస్తీర్ణం: ${p.area || "-"}
+🧭 ఫేసింగ్/వాస్తు: ${p.facing || "తూర్పు ఫేసింగ్ (East)"}
+💰 ధర: ₹${Number(p.priceNum || 0).toFixed(2)} లక్షలు
+🤝 సెటిల్‌మెంట్: ${p.settlement || "1-2-3 Installments"}
 
-👆 పూర్తి ఫోటోలు, వీడియో & లొకేషన్ చూడటానికి పై లింక్ క్లిక్ చేయండి!`;
+🔗 పోస్టర్, ${photoCount} ఫోటోలు & పూర్తి వివరాలు చూడండి:
+${directLink}
 
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
-      window.open(waUrl, "_blank");
+📞 సంప్రదించండి (Ai Raj Hub): +91 ${p.ownerPhone || "9700924018"}`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, "_blank");
     }
 
     function checkSharedPropertyLink() {
@@ -871,9 +1103,10 @@
       const embedUrl = getYoutubeEmbedUrl(p.youtubeUrl);
 
       document.getElementById("detBody").innerHTML = `
-        <p style="font-size:14px; color:#475569; margin-bottom:10px;">📍 <strong>లొకేషన్:</strong> ${p.location} | 📏 <strong>విస్తీర్ణం:</strong> ${p.area || "-"}</p>
-        <p style="font-size:18px; font-weight:900; color:#16a34a; margin-bottom:12px;">💰 ధర: ₹${p.priceNum} లక్షలు</p>
-        ${p.desc ? `<p style="font-size:14px; line-height:1.6; background:#f8fafc; padding:12px; border-radius:10px; margin-bottom:12px;">${p.desc}</p>` : ""}
+        <p style="font-size:13.5px; color:#475569; margin-bottom:8px;">📍 <strong>లొకేషన్:</strong> ${p.location} | 📏 <strong>విస్తీర్ణం:</strong> ${p.area || "-"}</p>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:10px;">🧭 <strong>వాస్తు:</strong> ${p.facing || "-"} | 🤝 <strong>సెటిల్‌మెంట్:</strong> ${p.settlement || "-"}</p>
+        <p style="font-size:18px; font-weight:900; color:#16a34a; margin-bottom:12px;">💰 ధర: ₹${Number(p.priceNum || 0).toFixed(2)} లక్షలు</p>
+        ${p.desc ? `<p style="font-size:13.5px; line-height:1.6; background:#f8fafc; padding:12px; border-radius:10px; margin-bottom:12px;">${p.desc}</p>` : ""}
         ${embedUrl ? `<div style="aspect-ratio:16/9; margin-bottom:12px;"><iframe src="${embedUrl}" style="width:100%;height:100%;border-radius:12px;border:none;" allowfullscreen></iframe></div>` : ""}
         ${(p.photos || []).map(img => `<img src="${img}" style="width:100%; max-height:320px; object-fit:contain; background:#0f172a; border-radius:12px; margin-bottom:10px;" />`).join("")}
         <a href="https://wa.me/91${(p.ownerPhone || '9700924018').replace(/\D/g,'')}?text=${encodeURIComponent('నమస్తే, Ai Raj Hub లో చూసిన "' + p.title + '" ప్రాపర్టీ వివరాలు కావాలి.')}" target="_blank"
@@ -885,22 +1118,39 @@
     }
 
     // ==========================================
-    // 5. ADMIN: ON/OFF TOGGLE, EDIT & DELETE
+    // 5. PROFESSIONAL ADMIN PANEL (ON/OFF, EDIT, NOTIFY)
     // ==========================================
     function renderAdminProperties() {
+      const total = allProperties.length;
+      const liveCount = allProperties.filter(p => p.isActive !== false).length;
+      const hiddenCount = total - liveCount;
+
+      document.getElementById("statTotal").innerText = total;
+      document.getElementById("statLive").innerText = liveCount;
+      document.getElementById("statHidden").innerText = hiddenCount;
+
       const container = document.getElementById("adminPropList");
-      if (allProperties.length === 0) {
-        container.innerHTML = `<p style="color:#64748b; text-align:center;">ఇంకా ప్రాపర్టీలు లేవు.</p>`;
+      if (total === 0) {
+        container.innerHTML = `<p style="color:#64748b; text-align:center; padding:16px;">ప్రాపర్టీలు లేవు. పైన "Reset Demos" నొక్కండి.</p>`;
         return;
       }
 
       container.innerHTML = allProperties.map((p) => {
         const isLive = p.isActive !== false;
+        const thumb = (p.photos && p.photos[0]) ? p.photos[0] : "";
         return `
-          <div class="admin-prop-item" style="border-left: 5px solid ${isLive ? '#16a34a' : '#dc2626'};">
-            <div style="font-weight:800; font-size:14.5px; color:#0f172a;">${p.title}</div>
-            <div style="font-size:12px; color:#475569; margin-top:3px;">
-              📍 ${p.location} • 💰 ₹${p.priceNum} లక్షలు • 📸 ${(p.photos || []).length} ఫోటోలు
+          <div class="admin-prop-card" style="border-left: 5px solid ${isLive ? '#16a34a' : '#dc2626'};">
+            <div class="admin-prop-top">
+              ${thumb ? `<img src="${thumb}" class="admin-thumb" />` : `<div class="admin-thumb" style="display:flex;align-items:center;justify-content:center;color:#facc15;font-weight:800;">AI</div>`}
+              <div style="flex:1;">
+                <div style="font-weight:800; font-size:14px; color:#0f172a;">${p.title}</div>
+                <div style="font-size:12px; color:#475569; margin-top:2px;">
+                  📍 ${p.location} • 💰 ₹${Number(p.priceNum || 0).toFixed(2)} లక్షలు
+                </div>
+                <div style="font-size:11px; color:#64748b; margin-top:2px;">
+                  📸 ${(p.photos || []).length} ఫోటోలు ${p.youtubeUrl ? "• ▶️ Video Linked" : ""}
+                </div>
+              </div>
             </div>
             <div class="admin-btn-row">
               <button class="sm-btn" style="background:${isLive ? '#16a34a' : '#dc2626'};" onclick="togglePropertyStatus('${p.id}', ${isLive})">
@@ -909,8 +1159,11 @@
               <button class="sm-btn" style="background:#2563eb;" onclick="editProperty('${p.id}')">
                 ✏️ Edit
               </button>
+              <button class="sm-btn" style="background:#0d9488;" onclick="notifyOwner('${p.id}')">
+                📲 Notify Owner
+              </button>
               <button class="sm-btn" style="background:#475569;" onclick="deleteProperty('${p.id}')">
-                🗑️ Delete
+                🗑️
               </button>
             </div>
           </div>
@@ -945,6 +1198,8 @@
       document.getElementById("propPriceNum").value = p.priceNum || "";
       document.getElementById("propArea").value = p.area || "";
       document.getElementById("propLocation").value = p.location || "";
+      document.getElementById("propFacing").value = p.facing || "తూర్పు ఫేసింగ్ (East)";
+      document.getElementById("propSettlement").value = p.settlement || "1-2-3 Installments";
       document.getElementById("propOwnerPhone").value = p.ownerPhone || "9700924018";
       document.getElementById("propYoutube").value = p.youtubeUrl || "";
       document.getElementById("propDesc").value = p.desc || "";
@@ -961,6 +1216,15 @@
       closeModal("adminModal");
       switchTab("sell");
       showToast("✏️ ఎడిట్ మోడ్ ఆన్ అయింది—వివరాలు మార్చి Update నొక్కండి");
+    }
+
+    function notifyOwner(propId) {
+      const p = allProperties.find(x => x.id === propId);
+      if (!p) return;
+      const phone = (p.ownerPhone || "9700924018").replace(/\D/g, "");
+      const link = `${window.location.href.split('?')[0]}?prop=${encodeURIComponent(p.id)}`;
+      const msg = `నమస్తే, మీ ప్రాపర్టీ *"${p.title}"* ఇప్పుడు **Ai Raj Hub** లో వెరిఫై అయి లైవ్‌లో ఉంది! ఇక్కడ చూడండి: ${link}`;
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function resetPropertyForm() {
@@ -993,7 +1257,7 @@
     }
 
     // ==========================================
-    // 6. PHOTO COMPRESSION, SAVE & GEMINI AI READER
+    // 6. PHOTO UPLOAD, SAVE & GEMINI AI READER
     // ==========================================
     function handlePhotoUpload(event) {
       const files = Array.from(event.target.files);
@@ -1009,8 +1273,7 @@
             canvas.height = img.height * scale;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressed = canvas.toDataURL("image/jpeg", 0.78);
-            uploadedPhotos.push(compressed);
+            uploadedPhotos.push(canvas.toDataURL("image/jpeg", 0.78));
             renderPhotoPreviews();
           };
           img.src = e.target.result;
@@ -1020,8 +1283,7 @@
     }
 
     function renderPhotoPreviews() {
-      const strip = document.getElementById("photoPreviewStrip");
-      strip.innerHTML = uploadedPhotos.map((src, i) => `
+      document.getElementById("photoPreviewStrip").innerHTML = uploadedPhotos.map((src, i) => `
         <div class="preview-item">
           <img src="${src}" />
           <button type="button" class="preview-del" onclick="removePhoto(${i})">✕</button>
@@ -1040,6 +1302,8 @@
       const priceNum = Number(document.getElementById("propPriceNum").value || 0);
       const area = document.getElementById("propArea").value.trim();
       const location = document.getElementById("propLocation").value.trim();
+      const facing = document.getElementById("propFacing").value;
+      const settlement = document.getElementById("propSettlement").value;
       const ownerPhone = document.getElementById("propOwnerPhone").value.trim();
       const youtubeUrl = document.getElementById("propYoutube").value.trim();
       const desc = document.getElementById("propDesc").value.trim();
@@ -1049,10 +1313,9 @@
       }
 
       const payload = {
-        title, category, priceNum, area, location, ownerPhone, youtubeUrl, desc,
-        photos: uploadedPhotos,
-        isActive: true,
-        updatedAt: Date.now()
+        title, category, priceNum, area, location, facing, settlement,
+        ownerPhone, youtubeUrl, desc, photos: uploadedPhotos,
+        isActive: true, updatedAt: Date.now()
       };
 
       const btn = document.getElementById("savePropBtn");
@@ -1080,9 +1343,7 @@
     }
 
     async function readDocumentWithGemini() {
-      const apiKey = localStorage.getItem("arh_gemini_key");
-      if (!apiKey) return showToast("⚠️ ముందుగా Admin లో Gemini AI Key సేవ్ చేయండి!");
-
+      const apiKey = localStorage.getItem("arh_gemini_key") || DEFAULT_GEMINI_KEY;
       const fileInput = document.getElementById("aiDocInput");
       if (!fileInput.files || !fileInput.files[0]) {
         return showToast("⚠️ ముందుగా పట్టా లేదా డాక్యుమెంట్ ఫోటో సెలెక్ట్ చేయండి!");
@@ -1123,8 +1384,45 @@
     }
 
     // ==========================================
-    // 7. NAVIGATION, FILTERS & MODALS
+    // 7. SERVICE PACKAGES, LANGUAGE & MODALS
     // ==========================================
+    function renderServicePackages() {
+      const p1 = localStorage.getItem("arh_pkg1") || "₹499";
+      const p2 = localStorage.getItem("arh_pkg2") || "₹1,499";
+      const p3 = localStorage.getItem("arh_pkg3") || "₹4,999";
+      document.getElementById("pkg1Price").value = p1;
+      document.getElementById("pkg2Price").value = p2;
+      document.getElementById("pkg3Price").value = p3;
+
+      document.getElementById("servicePackagesList").innerHTML = `
+        <ul style="font-size:13.5px; line-height:1.9; padding-left:18px;">
+          <li><strong>Starter Pack (${p1}):</strong> 4K డిజిటల్ పోస్టర్ + Ai Raj Hub వెరిఫైడ్ లిస్టింగ్</li>
+          <li><strong>Pro Video Pack (${p2}):</strong> AI వాయిస్ ఓవర్ 10-సెకన్ల ప్రోమో వీడియో + పోస్టర్</li>
+          <li><strong>Venture Boost (${p3}):</strong> కంప్లీట్ బ్రాండింగ్, YouTube & Instagram ప్రమోషన్</li>
+        </ul>
+      `;
+    }
+
+    function saveServicePackages() {
+      localStorage.setItem("arh_pkg1", document.getElementById("pkg1Price").value.trim());
+      localStorage.setItem("arh_pkg2", document.getElementById("pkg2Price").value.trim());
+      localStorage.setItem("arh_pkg3", document.getElementById("pkg3Price").value.trim());
+      renderServicePackages();
+      showToast("💾 ప్యాకేజీ ధరలు అప్‌డేట్ అయ్యాయి!");
+    }
+
+    let isEnglish = false;
+    function toggleLanguage() {
+      isEnglish = !isEnglish;
+      document.getElementById("langToggleBtn").innerText = isEnglish ? "తెలుగు" : "English";
+      document.getElementById("heroTitle").innerText = isEnglish
+        ? "Trusted Verified Property Deals in Warangal & Hanamkonda"
+        : "వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్";
+      document.getElementById("heroSub").innerText = isEnglish
+        ? "5-Point Legal Verification & Direct Owner Settlement"
+        : "5-పాయింట్ లీగల్ వెరిఫికేషన్ & డైరెక్ట్ ఓనర్ సెటిల్‌మెంట్";
+    }
+
     function switchTab(tabName, navEl) {
       ["home", "sell", "referral", "services"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add("hidden");
@@ -1140,6 +1438,7 @@
 
     function filterCategory(cat, el) {
       currentCategory = cat;
+      showOnlyFavorites = false;
       if (el) {
         document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
         el.classList.add("active");
@@ -1156,14 +1455,23 @@
       renderPublicProperties();
     }
 
+    function resetAllFilters() {
+      currentCategory = "ALL";
+      currentMaxBudget = "ALL";
+      showOnlyFavorites = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("listHeading").innerText = "వెరిఫైడ్ ప్రాపర్టీలు";
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+      renderPublicProperties();
+    }
+
     function openAdminGate() {
       document.getElementById("adminPinInput").value = "";
       document.getElementById("pinModal").classList.add("open");
     }
 
     function verifyAdminPin() {
-      const val = document.getElementById("adminPinInput").value.trim();
-      if (val === ADMIN_PIN) {
+      if (document.getElementById("adminPinInput").value.trim() === ADMIN_PIN) {
         closeModal("pinModal");
         renderAdminProperties();
         document.getElementById("adminModal").classList.add("open");
@@ -1173,8 +1481,9 @@
     }
 
     function switchAdminTab(sub, el) {
-      document.getElementById("admin-sub-manage").classList.add("hidden");
-      document.getElementById("admin-sub-cloud").classList.add("hidden");
+      ["manage", "pricing", "cloud"].forEach(s => {
+        document.getElementById(`admin-sub-${s}`).classList.add("hidden");
+      });
       document.getElementById(`admin-sub-${sub}`).classList.remove("hidden");
       document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
@@ -1191,7 +1500,6 @@
       setTimeout(() => { t.style.display = "none"; }, 3000);
     }
 
-    // Boot App
     window.addEventListener("DOMContentLoaded", initFirebase);
   </script>
 </body>
