@@ -306,7 +306,7 @@
     .price-sub { font-size: 10.5px; color: var(--muted); display: block; }
     .card-btns { display: flex; gap: 6px; }
 
-    /* Gallery Thumbnails & Media Players in Modal */
+    /* Gallery Thumbnails & Media Players */
     .gal-main { width: 100%; height: 225px; object-fit: cover; border-radius: 12px; border: 1.5px solid var(--royal); display: block; }
     .gal-thumbs { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0; }
     .gal-thumb {
@@ -321,10 +321,7 @@
       background: #000; margin-top: 6px;
     }
     .yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .real-vid-box {
-      width: 100%; border-radius: 12px; border: 1.5px solid var(--royal);
-      background: #000; margin-top: 6px; max-height: 240px;
-    }
+    .real-vid-box { width: 100%; border-radius: 12px; border: 1.5px solid var(--royal); background: #000; margin-top: 6px; max-height: 240px; }
 
     /* AI Mic Assistant Card */
     .ai-mic-card {
@@ -352,6 +349,24 @@
       color: #F8FAFC;
       line-height: 1.5;
     }
+
+    /* 3-Price Intelligence Grid */
+    .price-intel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .pi-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .pi-box.highlight { border-color: var(--gold); background: var(--gold-light); }
+    .pi-lbl { font-size: 10px; color: var(--muted); font-weight: 700; display: block; }
+    .pi-val { font-size: 12.5px; color: var(--royal); font-weight: 900; margin-top: 2px; display: block; }
 
     /* Forms & Boxes */
     .box-card {
@@ -501,7 +516,7 @@
     <div class="quick-strip">
       <div class="quick-strip-info">
         <h3 data-te="మీ ప్లాట్ లేదా ఇల్లు అమ్మాలా?" data-en="Want to Sell Your Plot or House?">మీ ప్లాట్ లేదా ఇల్లు అమ్మాలా?</h3>
-        <p data-te="ఫోటోలు & వీడియో పంపండి — మేము AI ప్రోమో చేసి అమ్ముతాము" data-en="Send Photos & Videos — We Design AI Promo & Sell">ఫోటోలు & వీడియో పంపండి — మేము AI ప్రోమో చేసి అమ్ముతాము</p>
+        <p data-te="డాక్యుమెంట్లు అప్‌లోడ్ చేస్తే AI అన్నీ ఆటోమేటిక్‌గా సెట్ చేస్తుంది" data-en="Upload Docs — AI Auto-Fills Details & Valuation">డాక్యుమెంట్లు అప్‌లోడ్ చేస్తే AI అన్నీ ఆటోమేటిక్‌గా సెట్ చేస్తుంది</p>
       </div>
       <button class="btn-gold" onclick="switchTab('sell')" data-te="+ ప్రాపర్టీ అమ్మండి" data-en="+ Sell Property">+ ప్రాపర్టీ అమ్మండి</button>
     </div>
@@ -527,15 +542,15 @@
     <div id="propertyList"></div>
   </main>
 
-  <!-- ==================== TAB 2: SELL PROPERTY (OWNER UPLOAD + AI MIC CHECK) ==================== -->
+  <!-- ==================== TAB 2: SELL PROPERTY (AI DOC AUTO-FILL + 3-PRICE GUIDE) ==================== -->
   <main id="tab-sell" class="main-pad hidden">
     <!-- AI Mic Voice Assistant Banner -->
     <div class="ai-mic-card">
       <div class="ai-mic-top">
         <div>
-          <span class="hero-tag" style="margin-bottom:4px;">AI VOICE ASSISTANT</span>
+          <span class="hero-tag" style="margin-bottom:4px;">AI VOICE & DOC ASSISTANT</span>
           <h3 style="font-size:14.5px; font-weight:800;">🎙️ ఏమేమి సెట్ అయ్యాయి? ఇంకేమి అప్‌లోడ్ చేయాలి?</h3>
-          <p style="font-size:11px; color:#E2E8F0;">మైక్ నొక్కితే మీ ఫామ్ & డాక్యుమెంట్లను AI చెక్ చేసి తెలుగులో వినిపిస్తుంది.</p>
+          <p style="font-size:11px; color:#E2E8F0;">డాక్యుమెంట్లు అప్‌లోడ్ చేశాక మైక్ నొక్కితే AI పూర్తి వివరాలు వినిపిస్తుంది.</p>
         </div>
         <button type="button" class="mic-pulse-btn" onclick="runAiVoiceCheck()" title="AI Voice Check">🎙️</button>
       </div>
@@ -543,67 +558,99 @@
     </div>
 
     <div class="box-card">
-      <h2 style="font-size:16px; color:var(--royal); margin-bottom:4px;">📢 మీ ప్రాపర్టీ వివరాలు పంపండి</h2>
+      <h2 style="font-size:16px; color:var(--royal); margin-bottom:4px;">📢 మీ ప్రాపర్టీ వివరాలు (AI Auto-Fill)</h2>
       <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px;">
-        మీరు వివరాలు సబ్మిట్ చేశాక <b>Ai Raj Hub Studio</b> మీ ప్రాపర్టీకి 4K పోస్టర్ & AI YouTube వీడియో తయారు చేసి అప్రూవ్ చేశాక లైవ్ చేస్తుంది.
+        ముందుగా మీ <b>Sale Deed (Page 1 & 2)</b> స్కాన్ చేస్తే, ఓనర్ పేరు, లొకేషన్, విస్తీర్ణం, ఫేసింగ్ & 3 ధరల పోలిక AI ఆటోమేటిక్‌గా నింపుతుంది!
       </p>
 
-      <label class="form-label">1. ప్రమోషన్ ప్యాకేజీ ఎంచుకోండి:</label>
-      <div class="pkg-card selected" id="pkg1" onclick="selectPkg('Poster + AI Video Combo (₹999)', 999, 'pkg1')">
-        <div class="pkg-head"><span>🎬 4K Poster + AI Promo Video Combo</span><span>₹999</span></div>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">స్క్రీన్‌ప్లే + AI వాయిస్ ఓవర్ వీడియో + 4K పోస్టర్ + WhatsApp ప్రమోషన్</p>
-      </div>
-      <div class="pkg-card" id="pkg2" onclick="selectPkg('Zero Advance (2% Success Commission)', 0, 'pkg2')">
-        <div class="pkg-head"><span>🤝 Zero Advance — 2% Success Commission</span><span>₹0 Advance</span></div>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">ముందుగా ఒక్క రూపాయి చెల్లించాల్సిన అవసరం లేదు—డీల్ క్లోజ్ అయ్యాకే 2% కమిషన్.</p>
+      <!-- STEP 1: 5-Point Legal Docs First (Triggers AI Auto-Fill) -->
+      <label class="form-label">1. ముందుగా డాక్యుమెంట్లు స్కాన్ / అప్‌లోడ్ చేయండి (AI Auto-Read):</label>
+      <div id="sellDocsContainer"></div>
+
+      <!-- AI Auto-Extracted Summary Card -->
+      <div id="aiAutoExtractedCard" class="box-card hidden" style="background:var(--royal-soft); border-color:var(--royal); margin-top:10px;">
+        <h4 style="font-size:13px; color:var(--royal); margin-bottom:6px;">🤖 AI డాక్యుమెంట్ నుండి సేకరించిన వివరాలు (Auto-Filled):</h4>
+        <div id="aiAutoExtractedText" style="font-size:12px; color:#1E293B; line-height:1.5;"></div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">2. ప్రాపర్టీ రకం (Category):</label>
-        <select id="sellCat">
-          <option value="plots">ఓపెన్ ప్లాట్స్ (Open Plots)</option>
-          <option value="houses">ఇళ్లు / విల్లాలు (Houses / Villas)</option>
-          <option value="flats">ఫ్లాట్స్ (Apartments / Flats)</option>
-          <option value="agri">వ్యవసాయ భూమి (Agricultural Land)</option>
-          <option value="commercial">కమర్షియల్ (Commercial / Shops)</option>
-          <option value="ventures">కొత్త వెంచర్లు (New Ventures)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">3. పేమెంట్ సెటిల్‌మెంట్ ఆప్షన్:</label>
-        <select id="sellPayMode">
-          <option value="123">🤝 1-2-3 Installment Settlement (2 లేదా 3 విడతలు)</option>
-          <option value="single">💰 Single Payment Settlement (ఒకేసారి పూర్తి చెల్లింపు)</option>
-          <option value="emi">🏦 Bank Loan / Venture EMI సౌకర్యం ఉంది</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">4. ప్రాపర్టీ టైటిల్ & లొకేషన్:</label>
-        <input type="text" id="sellTitle" placeholder="ఉదా: హన్మకొండ సుబేదారిలో 200 గజాల ఓపెన్ ప్లాట్" />
-      </div>
-
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">విస్తీర్ణం (గజాలు / Sq.Ft):</label>
-          <input type="text" id="sellArea" placeholder="ఉదా: 200 గజాలు" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">మొత్తం ధర (₹):</label>
-          <input type="number" id="sellPrice" placeholder="ఉదా: 3600000" />
+      <!-- STEP 2: Auto-Filled Editable Fields + GPS Location -->
+      <div class="form-group" style="margin-top:10px;">
+        <label class="form-label">2. ప్రాపర్టీ రకం & వాస్తు / ఫేసింగ్:</label>
+        <div class="grid-2">
+          <select id="sellCat">
+            <option value="plots">ఓపెన్ ప్లాట్స్ (Open Plots)</option>
+            <option value="houses">ఇళ్లు / విల్లాలు (Houses / Villas)</option>
+            <option value="flats">ఫ్లాట్స్ (Apartments / Flats)</option>
+            <option value="agri">వ్యవసాయ భూమి (Agricultural Land)</option>
+            <option value="commercial">కమర్షియల్ (Commercial / Shops)</option>
+            <option value="ventures">కొత్త వెంచర్లు (New Ventures)</option>
+          </select>
+          <select id="sellVastu">
+            <option value="తూర్పు ఫేసింగ్ (East)">🧭 తూర్పు ఫేసింగ్ (East)</option>
+            <option value="ఉత్తర ఫేసింగ్ (North)">🧭 ఉత్తర ఫేసింగ్ (North)</option>
+            <option value="ఈశాన్య కార్నర్ (NE Corner)">🧭 ఈశాన్య కార్నర్ (NE Corner)</option>
+            <option value="పడమర ఫేసింగ్ (West)">🧭 పడమర ఫేసింగ్ (West)</option>
+            <option value="దక్షిణ ఫేసింగ్ (South)">🧭 దక్షిణ ఫేసింగ్ (South)</option>
+            <option value="100% వాస్తు ప్రకారం">✅ 100% వాస్తు ప్రకారం</option>
+          </select>
         </div>
       </div>
 
+      <div class="form-group">
+        <label class="form-label">3. లొకేషన్ & విస్తీర్ణం (AI Auto-Fill లేదా GPS పిన్):</label>
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
+          <input type="text" id="sellLoc" placeholder="ఏరియా / లొకేషన్ (డాక్యుమెంట్ నుండి ఆటోమేటిక్‌గా వస్తుంది)" />
+          <button type="button" class="btn-gold" onclick="detectGpsLocation()">📍 GPS</button>
+        </div>
+        <div class="grid-2">
+          <input type="text" id="sellArea" placeholder="విస్తీర్ణం (ఉదా: 200 గజాలు)" />
+          <input type="text" id="sellTitle" placeholder="టైటిల్ (ఆటోమేటిక్‌గా తయారవుతుంది)" />
+        </div>
+      </div>
+
+      <!-- STEP 3: 3-Price Intelligence + Owner Custom Price -->
+      <div class="box-card" style="background:#FFFDF5; border-color:var(--gold);">
+        <h4 style="font-size:13px; color:var(--royal); margin-bottom:4px;">💰 AI ప్రైస్ గైడ్ & మీ అమ్మకపు ధర</h4>
+        <p style="font-size:11px; color:var(--muted);">గవర్నమెంట్ విలువ & మార్కెట్ రేటు చూసి మీకు నచ్చిన ధర పెట్టుకోండి:</p>
+        <div class="price-intel-grid">
+          <div class="pi-box">
+            <span class="pi-lbl">🏛️ Govt SRO విలువ</span>
+            <span class="pi-val" id="piGovtVal">₹18.00 లక్షలు</span>
+          </div>
+          <div class="pi-box">
+            <span class="pi-lbl">📊 మార్కెట్ రేటు</span>
+            <span class="pi-val" id="piMarketVal">₹36.00 లక్షలు</span>
+          </div>
+          <div class="pi-box highlight">
+            <span class="pi-lbl">🤖 AI సూచించే ధర</span>
+            <span class="pi-val" id="piAiRecVal">₹34.50 లక్షలు</span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0; margin-top:6px;">
+          <label class="form-label">మీరు అమ్మాలనుకుంటున్న తుది ధర (₹ — మీ ఇష్టం వచ్చినంత పెట్టుకోండి):</label>
+          <input type="number" id="sellPrice" placeholder="ఉదా: 3500000" />
+        </div>
+      </div>
+
+      <!-- Owner Details & Settlement -->
       <div class="grid-2">
         <div class="form-group">
-          <label class="form-label">ఓనర్ పేరు:</label>
-          <input type="text" id="sellOwner" placeholder="మీ పూర్తి పేరు" />
+          <label class="form-label">ఓనర్ పేరు (Auto-Fill):</label>
+          <input type="text" id="sellOwner" placeholder="డాక్యుమెంట్ ప్రకారం పేరు" />
         </div>
         <div class="form-group">
           <label class="form-label">WhatsApp నంబర్:</label>
           <input type="tel" id="sellPhone" placeholder="10 అంకెల నంబర్" />
         </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">పేమెంట్ సెటిల్‌మెంట్ ఆప్షన్:</label>
+        <select id="sellPayMode">
+          <option value="123">🤝 1-2-3 Installment Settlement (2 లేదా 3 విడతలు)</option>
+          <option value="single">💰 Single Payment Settlement (ఒకేసారి పూర్తి చెల్లింపు)</option>
+          <option value="emi">🏦 Bank Loan / Venture EMI సౌకర్యం ఉంది</option>
+        </select>
       </div>
 
       <!-- 1 Poster + 5 Photos + 1+ Real Video + 1 YouTube Link -->
@@ -628,15 +675,23 @@
         </div>
       </div>
 
+      <!-- Promotion Package -->
+      <label class="form-label">ప్రమోషన్ ప్యాకేజీ ఎంచుకోండి:</label>
+      <div class="pkg-card selected" id="pkg1" onclick="selectPkg('Poster + AI Video Combo (₹999)', 999, 'pkg1')">
+        <div class="pkg-head"><span>🎬 4K Poster + AI Promo Video Combo</span><span>₹999</span></div>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">స్క్రీన్‌ప్లే + AI వాయిస్ ఓవర్ వీడియో + 4K పోస్టర్ + WhatsApp ప్రమోషన్</p>
+      </div>
+      <div class="pkg-card" id="pkg2" onclick="selectPkg('Zero Advance (2% Success Commission)', 0, 'pkg2')">
+        <div class="pkg-head"><span>🤝 Zero Advance — 2% Success Commission</span><span>₹0 Advance</span></div>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">ముందుగా ఒక్క రూపాయి చెల్లించాల్సిన అవసరం లేదు—డీల్ క్లోజ్ అయ్యాకే 2% కమిషన్.</p>
+      </div>
+
       <div class="form-group">
-        <label class="form-label">సెటిల్‌మెంట్ / ప్రాపర్టీ వివరాలు (Note):</label>
+        <label class="form-label">అదనపు వివరాలు (Note):</label>
         <textarea id="sellNote" rows="2" placeholder="ఉదా: 25% అడ్వాన్స్, మిగతాది 45 రోజుల్లో 2 సెటిల్‌మెంట్లలో రిజిస్ట్రేషన్."></textarea>
       </div>
 
-      <label class="form-label" style="margin-top:8px;">5. 5-పాయింట్ లీగల్ డాక్యుమెంట్ వెరిఫికేషన్ (AI Doc Scan / Upload):</label>
-      <div id="sellDocsContainer"></div>
-
-      <button class="btn-royal" style="width:100%; margin-top:10px;" onclick="submitSellerForm()">
+      <button class="btn-royal" style="width:100%; margin-top:6px;" onclick="submitSellerForm()">
         ✅ అప్రూవల్ కోసం సబ్మిట్ చేయండి (Pending Approval) →
       </button>
     </div>
@@ -749,12 +804,12 @@
       <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">వరంగల్ & హన్మకొండలో రియల్ ఎస్టేట్ మార్కెటింగ్, లీగల్ డాక్యుమెంట్ వెరిఫికేషన్ మరియు డిజిటల్ ప్రమోషన్ సేవలు.</p>
 
       <div class="doc-item">
-        <div class="doc-name">1. 1 పోస్టర్ + 5 ఫోటోలు + రియల్ వీడియో + AI YouTube ప్రమోషన్</div>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">మీరు పంపిన ఫోటోలు, వీడియోలకు స్క్రీన్‌ప్లే రాసి 4K పోస్టర్ & AI వాయిస్ ఓవర్ వీడియో చేసి ప్రమోట్ చేస్తాము.</p>
+        <div class="doc-name">1. AI Document Reader & Auto-Valuation</div>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">సేల్ డీడ్ స్కాన్ చేయగానే యజమాని పేరు, విస్తీర్ణం, ఫేసింగ్, ప్రభుత్వ విలువ & మార్కెట్ రేటు ఆటోమేటిక్‌గా చూపిస్తుంది.</p>
       </div>
       <div class="doc-item">
-        <div class="doc-name">2. 5-Point Legal Document Verification</div>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">Sale Deed, 30-Year EC, Link Documents, KUDA/DTCP Layout Approval & Bhu Bharathi / 22A Prohibited List చెకింగ్.</p>
+        <div class="doc-name">2. 1 పోస్టర్ + 5 ఫోటోలు + రియల్ వీడియో + AI YouTube ప్రమోషన్</div>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:3px;">మీరు పంపిన ఫోటోలు, వీడియోలకు స్క్రీన్‌ప్లే రాసి 4K పోస్టర్ & AI వాయిస్ ఓవర్ వీడియో చేసి ప్రమోట్ చేస్తాము.</p>
       </div>
       <div class="doc-item">
         <div class="doc-name">3. Direct Owner-Buyer Settlement Support</div>
@@ -795,7 +850,7 @@
 
 </div>
 
-<!-- ==================== PROPERTY DETAILS MODAL (1 POSTER + 5 PHOTOS + REAL VIDEO + YOUTUBE) ==================== -->
+<!-- ==================== PROPERTY DETAILS MODAL ==================== -->
 <div id="propDetailModal" class="modal-overlay hidden">
   <div class="modal-sheet">
     <div class="modal-header">
@@ -806,14 +861,14 @@
   </div>
 </div>
 
-<!-- ==================== DOCUMENT SCANNER & AI READER MODAL ==================== -->
+<!-- ==================== AI DOCUMENT SCANNER & AUTO-FILL MODAL ==================== -->
 <div id="scannerModal" class="modal-overlay center-modal hidden">
   <div class="modal-sheet">
     <div class="modal-header">
       <h3 id="scanTitle">📷 AI Document Scanner</h3>
       <button class="close-x" onclick="closeModal('scannerModal')">✕ Close</button>
     </div>
-    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">డాక్యుమెంట్ ఫోటో తీయండి లేదా ఎంచుకోండి—AI ఆటోమేటిక్‌గా చెక్ చేస్తుంది.</p>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">డాక్యుమెంట్ ఫోటో తీయండి లేదా ఎంచుకోండి—AI చదివి ఫామ్ వివరాలను ఆటోమేటిక్‌గా నింపుతుంది.</p>
     <input type="file" id="scanFileInput" accept="image/*" capture="environment" onchange="previewScanDoc(event)" style="margin-bottom:10px;" />
     <div id="scanPreviewWrap" class="hidden" style="text-align:center; margin-bottom:10px;">
       <img id="scanPreviewImg" style="max-height:200px; border-radius:10px; border:1.5px solid var(--royal);" />
@@ -824,7 +879,7 @@
       </div>
       <div id="aiDocExtractResult" class="ai-report-box hidden" style="background:#0B1D3A; text-align:left; margin-top:8px;"></div>
     </div>
-    <button class="btn-royal" style="width:100%;" onclick="confirmScannedDoc()">✅ డాక్యుమెంట్ అటాచ్ చేయండి</button>
+    <button class="btn-royal" style="width:100%;" onclick="confirmScannedDoc()">✅ అటాచ్ చేసి వివరాలు Auto-Fill చేయండి</button>
   </div>
 </div>
 
@@ -857,7 +912,7 @@
       <button class="adm-tab" onclick="switchAdmTab('brand', this)">🎨 Brand & PIN</button>
     </div>
 
-    <!-- Admin Tab 1: Pending Owner Submissions (AI Audit + Add Your Poster/YT + Approve) -->
+    <!-- Admin Tab 1: Pending Approvals -->
     <div id="adm-pending">
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
         ఓనర్లు పంపిన ప్రాపర్టీలు ఇక్కడ ఉంటాయి. మీరు <b>మీ డిజైన్ పోస్టర్ & AI YouTube వీడియో లింక్</b> జత చేసి <b>Approve</b> నొక్కగానే లైవ్ అవుతాయి.
@@ -865,7 +920,7 @@
       <div id="pendingListContainer"></div>
     </div>
 
-    <!-- Admin Tab 2: Manual Upload (1 Poster + 5 Photos + 1+ Real Video + 1 YouTube) -->
+    <!-- Admin Tab 2: Manual Upload -->
     <div id="adm-props" class="hidden">
       <div class="box-card" style="background:var(--royal-soft);">
         <h4 style="font-size:13.5px; color:var(--royal); margin-bottom:8px;">➕ మాన్యువల్ అప్‌లోడ్ (1 పోస్టర్ + 5 ఫోటోలు + రియల్ వీడియో + YouTube)</h4>
@@ -895,15 +950,22 @@
             <input type="number" id="newPropPrice" placeholder="మొత్తం ధర (₹)" />
           </div>
         </div>
+        <div class="form-group">
+          <select id="newPropVastu">
+            <option value="తూర్పు ఫేసింగ్ (East)">🧭 తూర్పు ఫేసింగ్ (East)</option>
+            <option value="ఉత్తర ఫేసింగ్ (North)">🧭 ఉత్తర ఫేసింగ్ (North)</option>
+            <option value="ఈశాన్య కార్నర్ (NE Corner)">🧭 ఈశాన్య కార్నర్ (NE Corner)</option>
+            <option value="పడమర ఫేసింగ్ (West)">🧭 పడమర ఫేసింగ్ (West)</option>
+            <option value="100% వాస్తు ప్రకారం">✅ 100% వాస్తు ప్రకారం</option>
+          </select>
+        </div>
 
-        <!-- 1 Poster -->
         <div class="form-group">
           <label class="form-label">🖼️ 1 ప్రధాన పోస్టర్ (మీరు డిజైన్ చేసిన పోస్టర్):</label>
           <input type="file" id="admPosterFile" accept="image/*" style="margin-bottom:4px;" />
           <input type="url" id="admPosterUrl" placeholder="లేదా పోస్టర్ URL (https://...)" />
         </div>
 
-        <!-- 5 Photos -->
         <div class="form-group">
           <label class="form-label">📸 5 ప్రాపర్టీ ఫోటోలు (Gallery నుండి 5 ఎంచుకోండి):</label>
           <input type="file" id="admPhotosFiles" accept="image/*" multiple style="margin-bottom:4px;" />
@@ -914,14 +976,12 @@
           <input type="url" id="admPhotoUrl5" placeholder="ఫోటో 5 URL (Optional)" />
         </div>
 
-        <!-- 1+ Real Video -->
         <div class="form-group">
           <label class="form-label">🎥 1+ రియల్ వీడియో (గ్రౌండ్ వీడియో లింక్ / Google Drive / MP4):</label>
           <input type="url" id="admRealVidUrl1" placeholder="రియల్ వీడియో 1 లింక్ (https://...)" style="margin-bottom:4px;" />
           <input type="url" id="admRealVidUrl2" placeholder="రియల్ వీడియో 2 లింక్ (Optional)" />
         </div>
 
-        <!-- 1 YouTube Link -->
         <div class="form-group">
           <label class="form-label">▶️ 1 YouTube వీడియో లింక్ (మీ AI ప్రోమో వీడియో):</label>
           <input type="url" id="admYtUrl" placeholder="https://youtu.be/... లేదా https://youtube.com/watch?v=..." />
@@ -947,9 +1007,6 @@
     <div id="adm-firebase" class="hidden">
       <div class="box-card" style="background:#FFFBEB; border-color:var(--gold);">
         <h4 style="font-size:13.5px; color:var(--royal); margin-bottom:5px;">🔥 1. Firebase Live Sync (అందరి ఫోన్లలో కనిపించడానికి)</h4>
-        <p style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-          మీ Firebase ప్రాజెక్ట్ (Firestore Database - Test Mode) నుండి <b>apiKey</b> మరియు <b>projectId</b> సేవ్ చేస్తే, మీరు అప్‌లోడ్ చేసిన ప్రాపర్టీలు వెంటనే అందరికీ కనిపిస్తాయి.
-        </p>
         <div class="form-group">
           <label class="form-label">Firebase API Key:</label>
           <input type="text" id="fbApiKey" placeholder="AIzaSy..." />
@@ -965,9 +1022,9 @@
       </div>
 
       <div class="box-card">
-        <h4 style="font-size:13.5px; color:var(--royal); margin-bottom:5px;">🤖 2. Gemini AI Document Reader Key (Optional)</h4>
+        <h4 style="font-size:13.5px; color:var(--royal); margin-bottom:5px;">🤖 2. Gemini AI Document Reader & Valuation Key</h4>
         <p style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-          Google AI Studio నుండి మీ ఉచిత Gemini API Key ఇస్తే, ఓనర్లు డాక్యుమెంట్ అప్‌లోడ్ చేయగానే లోపల ఉన్న <b>ఓనర్ పేరు & డాక్యుమెంట్ వివరాలు</b> ఆటోమేటిక్‌గా చదివి వినిపిస్తుంది.
+          Google AI Studio నుండి మీ ఉచిత Gemini API Key ఇస్తే, డాక్యుమెంట్ ఫోటో నుండి ఓనర్ పేరు, లొకేషన్, విస్తీర్ణం, ఫేసింగ్ & 3 ధరల పోలిక ఆటోమేటిక్‌గా నిండుతాయి.
         </p>
         <div class="form-group">
           <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy... (Gemini API Key)" />
@@ -1113,7 +1170,7 @@
     geminiApiKey: "",
     ticker: "★ Ai Raj Hub — Property to Promotion ★ వరంగల్ & హన్మకొండలో 100% లీగల్ వెరిఫైడ్ ఓపెన్ ప్లాట్లు, ఇళ్లు & వెంచర్లు ★ రిఫరల్ ద్వారా 2% కమిషన్‌లో 10% వాటా పొందండి!",
     slides: [
-      { tag: "VERIFIED DEALS", h: "వరంగల్ & హన్మకొండలో నమ్మకమైన ప్రాపర్టీ డీల్స్", sub: "1 పోస్టర్ + 5 ఫోటోలు + రియల్ వీడియో + AI YouTube టూర్", btn: "ప్రాపర్టీ లిస్ట్ చేయండి →", tab: "sell" },
+      { tag: "AI SMART AUTO-FILL", h: "డాక్యుమెంట్లు స్కాన్ చేస్తే AI వివరాలన్నీ నింపుతుంది!", sub: "యజమాని పేరు, విస్తీర్ణం, ఫేసింగ్ & 3 ధరల పోలిక ఆటోమేటిక్‌గా వస్తాయి", btn: "ఇప్పుడే ప్రయత్నించండి →", tab: "sell" },
       { tag: "1-2-3 SETTLEMENT", h: "2 లేదా 3 విడతల సెటిల్‌మెంట్ సౌకర్యం", sub: "ఓపెన్ ప్లాట్లు & వ్యవసాయ భూములకు సులభమైన అగ్రిమెంట్ విధానం", btn: "ప్లాట్లు చూడండి →", tab: "home" },
       { tag: "PARTNER & EARN", h: "రిఫర్ చేయండి & 2% కమిషన్‌లో 10% వాటా పొందండి!", sub: "మీ పరిచయస్తుల ప్రాపర్టీ డీల్స్ రిఫర్ చేసి సులభంగా సంపాదించండి", btn: "రిఫరల్ ID పొందండి →", tab: "referral" },
       { tag: "AI PROMOTION", h: "4K పోస్టర్ + 10 సెకన్ల AI ప్రోమో వీడియో కేవలం ₹999", sub: "మీ ప్లాట్ లేదా వెంచర్ వేగంగా అమ్ముడుపోయేలా డిజిటల్ మార్కెటింగ్", btn: "ఇప్పుడే బుక్ చేయండి →", tab: "sell" },
@@ -1128,6 +1185,7 @@
       cat: "plots",
       loc: "సుబేదారి, హన్మకొండ",
       area: "200 గజాలు (30x60)",
+      vastu: "తూర్పు ఫేసింగ్ (East)",
       price: 3600000,
       payMode: "123",
       settleNote: "25% అడ్వాన్స్, మిగతాది 45 రోజుల్లో 2 సెటిల్‌మెంట్లలో రిజిస్ట్రేషన్. 30 ఫీట్ల రోడ్డు, తూర్పు ఫేసింగ్.",
@@ -1148,6 +1206,7 @@
       cat: "houses",
       loc: "శివనగర్, వరంగల్",
       area: "150 గజాలు • 1250 Sq.Ft",
+      vastu: "100% వాస్తు ప్రకారం",
       price: 5400000,
       payMode: "emi",
       settleNote: "80% బ్యాంక్ హోమ్ లోన్ సౌకర్యం కలదు. రెడీ టు మూవ్, మున్సిపల్ ప్లాన్ అప్రూవల్.",
@@ -1174,11 +1233,11 @@
   ];
 
   const legalDocsList = [
-    "1. Sale Deed (రిజిస్టర్డ్ సేల్ డీడ్)",
-    "2. 30-Year EC (ఎన్‌కంబరెన్స్ సర్టిఫికెట్)",
-    "3. Link Documents (లింక్ డాక్యుమెంట్లు)",
-    "4. KUDA / DTCP Layout Approval",
-    "5. Bhu Bharathi / 22A Clear Check"
+    "1. Sale Deed Page 1 (యజమాని & రిజిస్ట్రేషన్ వివరాలు)",
+    "2. Sale Deed Page 2 (విస్తీర్ణం & హద్దుల వివరాలు)",
+    "3. 30-Year EC (ఎన్‌కంబరెన్స్ సర్టిఫికెట్)",
+    "4. Link Documents (లింక్ డాక్యుమెంట్లు)",
+    "5. KUDA / DTCP / Bhu Bharathi Clear Check"
   ];
 
   let config = JSON.parse(localStorage.getItem("arh_config")) || defaultConfig;
@@ -1229,6 +1288,54 @@
     });
   }
 
+  // ==================== GPS LOCATION DETECTOR ====================
+  function detectGpsLocation() {
+    if (!navigator.geolocation) return showToast("⚠️ మీ బ్రౌజర్ GPS సపోర్ట్ చేయడం లేదు.");
+    showToast("📍 లొకేషన్ గుర్తిస్తోంది...");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+          const data = await res.json();
+          const area = data.address?.suburb || data.address?.neighbourhood || data.address?.city_district || data.address?.city || "Warangal";
+          const city = data.address?.city || data.address?.state_district || "Warangal";
+          document.getElementById("sellLoc").value = `${area}, ${city}`;
+          updateAutoTitleAndPricing();
+          showToast("✅ లొకేషన్ సెట్ అయింది: " + area);
+        } catch (e) {
+          document.getElementById("sellLoc").value = `GPS: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+        }
+      },
+      () => showToast("⚠️ దయచేసి ఫోన్ Location (GPS) ఆన్ చేయండి!")
+    );
+  }
+
+  function updateAutoTitleAndPricing() {
+    const loc = document.getElementById("sellLoc").value.trim() || "వరంగల్ / హన్మకొండ";
+    const area = document.getElementById("sellArea").value.trim() || "200 గజాలు";
+    const catSelect = document.getElementById("sellCat");
+    const catText = catSelect.options[catSelect.selectedIndex].text.split("(")[0].trim();
+
+    if (!document.getElementById("sellTitle").value.trim()) {
+      document.getElementById("sellTitle").value = `${loc} — ${area} ${catText}`;
+    }
+
+    // Estimate 3 prices if not already set by AI
+    const numMatch = area.match(/(\d+)/);
+    const sqYds = numMatch ? Number(numMatch[1]) : 200;
+    const govtEst = sqYds * 9000;
+    const mktEst = sqYds * 18000;
+    const aiRecEst = Math.round(mktEst * 0.96);
+
+    document.getElementById("piGovtVal").textContent = formatRupees(govtEst);
+    document.getElementById("piMarketVal").textContent = formatRupees(mktEst);
+    document.getElementById("piAiRecVal").textContent = formatRupees(aiRecEst);
+    if (!document.getElementById("sellPrice").value) {
+      document.getElementById("sellPrice").value = aiRecEst;
+    }
+  }
+
   // ==================== FIREBASE LIVE CLOUD SYNC ====================
   async function syncToFirebase() {
     if (!config.fbApiKey || !config.fbProjectId) return;
@@ -1246,9 +1353,7 @@
         })
       });
       document.getElementById("syncStatusText").textContent = "🟢 Live Cloud Synced";
-    } catch (e) {
-      console.warn("Firebase sync skipped:", e);
-    }
+    } catch (e) { console.warn(e); }
   }
 
   async function pullFromFirebase() {
@@ -1259,19 +1364,13 @@
       if (!res.ok) return;
       const data = await res.json();
       if (data.fields) {
-        if (data.fields.propertiesJson && data.fields.propertiesJson.stringValue) {
-          properties = JSON.parse(data.fields.propertiesJson.stringValue);
-        }
-        if (data.fields.pendingJson && data.fields.pendingJson.stringValue) {
-          pendingSubmissions = JSON.parse(data.fields.pendingJson.stringValue);
-        }
+        if (data.fields.propertiesJson?.stringValue) properties = JSON.parse(data.fields.propertiesJson.stringValue);
+        if (data.fields.pendingJson?.stringValue) pendingSubmissions = JSON.parse(data.fields.pendingJson.stringValue);
         saveState();
         renderProperties();
         document.getElementById("syncStatusText").textContent = "🟢 Live Cloud Synced";
       }
-    } catch (e) {
-      console.warn("Firebase pull skipped:", e);
-    }
+    } catch (e) { console.warn(e); }
   }
 
   function getYoutubeEmbedUrl(url) {
@@ -1281,7 +1380,7 @@
     return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : "";
   }
 
-  // ==================== AI MIC VOICE CHECK & GEMINI DOC READER ====================
+  // ==================== AI MIC VOICE CHECK & GEMINI DOC AUTO-FILL ====================
   function speakTelugu(text) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -1305,20 +1404,17 @@
     let done = [];
     let missing = [];
 
-    if (title) done.push("ప్రాపర్టీ టైటిల్"); else missing.push("ప్రాపర్టీ టైటిల్");
-    if (area && price) done.push("విస్తీర్ణం & ధర"); else missing.push("విస్తీర్ణం మరియు ధర");
-    if (owner && phone) done.push("ఓనర్ పేరు & ఫోన్ నంబర్"); else missing.push("ఓనర్ పేరు మరియు WhatsApp నంబర్");
-    if (photosCount > 0) done.push(`${photosCount} ప్రాపర్టీ ఫోటోలు`); else missing.push("ప్రాపర్టీ ఫోటోలు (5 వరకు)");
+    if (owner) done.push(`ఓనర్ పేరు (${owner})`); else missing.push("ఓనర్ పేరు");
+    if (area && price) done.push(`విస్తీర్ణం (${area}) & ధర`); else missing.push("విస్తీర్ణం మరియు ధర");
+    if (phone) done.push("WhatsApp నంబర్"); else missing.push("WhatsApp నంబర్");
+    if (photosCount > 0) done.push(`${photosCount} ప్రాపర్టీ ఫోటోలు`); else missing.push("సైట్ ఫోటోలు (5 వరకు)");
     if (hasVid) done.push("రియల్ వీడియో"); else missing.push("1 రియల్ గ్రౌండ్ వీడియో");
-    if (docsCount > 0) done.push(`${docsCount}/5 లీగల్ డాక్యుమెంట్లు`); else missing.push("5 లీగల్ డాక్యుమెంట్లు (Sale Deed, EC మొదలైనవి)");
+    if (docsCount > 0) done.push(`${docsCount}/5 లీగల్ డాక్యుమెంట్లు`); else missing.push("Sale Deed & 30-Year EC డాక్యుమెంట్లు");
 
     const extractedNotes = Object.values(docAiInsights).filter(Boolean);
-    let voiceMsg = "";
-    if (missing.length === 0) {
-      voiceMsg = "అభినందనలు! మీ అన్ని వివరాలు, ఫోటోలు, వీడియో మరియు 5 డాక్యుమెంట్లు పక్కాగా సెట్ అయ్యాయి. ఇప్పుడు కింద సబ్మిట్ బటన్ నొక్కండి.";
-    } else {
-      voiceMsg = `నమస్కారం! మీరు ఇప్పటివరకు ${done.length ? done.join(", ") : "ఏ వివరాలు"} నమోదు చేశారు. ఇంకా ${missing.join(", ")} అప్‌లోడ్ చేయాల్సి ఉంది.`;
-    }
+    let voiceMsg = missing.length === 0
+      ? "అభినందనలు! మీ అన్ని వివరాలు, ఫోటోలు, వీడియో మరియు డాక్యుమెంట్లు పక్కాగా సెట్ అయ్యాయి. ఇప్పుడు సబ్మిట్ బటన్ నొక్కండి."
+      : `నమస్కారం! మీరు ఇప్పటివరకు ${done.length ? done.join(", ") : "ఏ వివరాలు"} నమోదు చేశారు. ఇంకా ${missing.join(", ")} అప్‌లోడ్ చేయాల్సి ఉంది.`;
 
     const reportBox = document.getElementById("aiVoiceReport");
     reportBox.classList.remove("hidden");
@@ -1337,34 +1433,82 @@
     outBox.classList.remove("hidden");
 
     if (!config.geminiApiKey) {
-      outBox.innerHTML = `✅ <b>${docLabel}</b> స్కాన్ స్పష్టంగా ఉంది. (అడ్మిన్ ప్యానెల్‌లో Gemini API Key ఇస్తే లోపల ఉన్న ఓనర్ పేరు & సర్వే నంబర్ ఆటోమేటిక్‌గా చదువుతుంది)`;
-      docAiInsights[activeScanIdx] = `${docLabel}: Attached & Verified`;
+      outBox.innerHTML = `✅ <b>${docLabel}</b> స్కాన్ అయింది. (అడ్మిన్ ప్యానెల్‌లో Gemini API Key ఇస్తే ఓనర్ పేరు, విస్తీర్ణం, ఫేసింగ్ & 3 ధరల విలువ ఆటోమేటిక్‌గా నిండుతాయి)`;
+      docAiInsights[activeScanIdx] = `${docLabel}: Attached`;
+      updateAutoTitleAndPricing();
       return;
     }
 
-    outBox.innerHTML = "⏳ AI డాక్యుమెంట్ లోపలి వివరాలను చదువుతోంది...";
+    outBox.innerHTML = "⏳ AI డాక్యుమెంట్ చదివి వివరాలను ఆటో-ఫిల్ చేస్తోంది...";
     try {
       const base64Clean = base64DataUrl.split(",")[1];
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${config.geminiApiKey}`;
+      const prompt = `Analyze this Indian property legal document image and return ONLY valid JSON with keys:
+      "ownerName" (current purchaser/owner name),
+      "location" (area/locality and city like Karimabad, Warangal),
+      "area" (plot/house area in Sq.Yds or Sq.Ft if visible),
+      "facing" (East, North, West, South, or NE Corner based on road boundaries if visible),
+      "govtValue" (numeric INR estimate of SRO govt value),
+      "marketValue" (numeric INR estimate of current open market value),
+      "recommendedPrice" (numeric INR recommended selling price),
+      "teluguSummary" (2 short Telugu sentences summarizing owner, doc no/year, and property details).`;
+
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: "Read this Indian property legal document image and extract in Telugu (max 2 short lines): Owner Name, Document Type, Survey/Plot Number, and Location if visible." },
+              { text: prompt },
               { inline_data: { mime_type: "image/jpeg", data: base64Clean } }
             ]
           }]
         })
       });
       const data = await res.json();
-      const summary = data?.candidates?.[0]?.content?.parts?.[0]?.text || "డాక్యుమెంట్ స్కాన్ పూర్తయింది.";
-      outBox.innerHTML = `🤖 <b>AI Document Analysis:</b><br/>${summary}`;
+      let rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      rawText = rawText.replace(/```json|```/g, "").trim();
+      const parsed = JSON.parse(rawText);
+
+      if (parsed.ownerName) document.getElementById("sellOwner").value = parsed.ownerName;
+      if (parsed.location) document.getElementById("sellLoc").value = parsed.location;
+      if (parsed.area) document.getElementById("sellArea").value = parsed.area;
+      if (parsed.facing) {
+        const vSel = document.getElementById("sellVastu");
+        for (let opt of vSel.options) {
+          if (opt.value.toLowerCase().includes(parsed.facing.toLowerCase())) {
+            vSel.value = opt.value; break;
+          }
+        }
+      }
+      if (parsed.govtValue) document.getElementById("piGovtVal").textContent = formatRupees(Number(parsed.govtValue));
+      if (parsed.marketValue) document.getElementById("piMarketVal").textContent = formatRupees(Number(parsed.marketValue));
+      if (parsed.recommendedPrice) {
+        document.getElementById("piAiRecVal").textContent = formatRupees(Number(parsed.recommendedPrice));
+        document.getElementById("sellPrice").value = Number(parsed.recommendedPrice);
+      }
+
+      const locVal = document.getElementById("sellLoc").value || "వరంగల్";
+      const areaVal = document.getElementById("sellArea").value || "";
+      document.getElementById("sellTitle").value = `${locVal} — ${areaVal} ప్రాపర్టీ`.trim();
+
+      const summary = parsed.teluguSummary || "డాక్యుమెంట్ వివరాలు ఆటో-ఫిల్ అయ్యాయి.";
+      outBox.innerHTML = `🤖 <b>AI Auto-Fill Complete:</b><br/>${summary}`;
       docAiInsights[activeScanIdx] = summary;
-      speakTelugu("డాక్యుమెంట్ వివరాలను AI చదివింది. " + summary);
+
+      const extCard = document.getElementById("aiAutoExtractedCard");
+      extCard.classList.remove("hidden");
+      document.getElementById("aiAutoExtractedText").innerHTML = `
+        • <b>యజమాని:</b> ${parsed.ownerName || 'చెక్ చేయండి'}<br/>
+        • <b>లొకేషన్:</b> ${parsed.location || 'చెక్ చేయండి'} | <b>విస్తీర్ణం:</b> ${parsed.area || 'Page 2 స్కాన్ చేయండి'}<br/>
+        • <b>ఫేసింగ్:</b> ${parsed.facing || 'సెలెక్ట్ చేయండి'}<br/>
+        • <b>విశ్లేషణ:</b> ${summary}
+      `;
+
+      speakTelugu("డాక్యుమెంట్ వివరాలు ఆటోమేటిక్‌గా నింపబడ్డాయి. " + summary);
     } catch (e) {
       outBox.innerHTML = `✅ <b>${docLabel}</b> అటాచ్ అయింది.`;
+      updateAutoTitleAndPricing();
     }
   }
 
@@ -1485,7 +1629,7 @@
               <div class="prop-loc">📍 ${p.loc}</div>
               <div class="prop-meta">
                 <span class="meta-pill">📏 ${p.area}</span>
-                <span class="meta-pill">${p.payMode === 'emi' ? '🏦 EMI Available' : p.payMode === 'single' ? '💰 Single Settlement' : '🤝 1-2-3 Installments'}</span>
+                ${p.vastu ? `<span class="meta-pill">🧭 ${p.vastu}</span>` : ''}
               </div>
             </div>
             <div class="prop-price-row">
@@ -1509,7 +1653,7 @@
     const p = properties.find(x => x.id === id);
     if (!p) return;
     const shareUrl = `${window.location.origin}${window.location.pathname}?prop=${p.id}`;
-    const text = `🏡 *Ai Raj Hub — Verified Property*\n\n📌 *${p.title}*\n📍 లొకేషన్: ${p.loc}\n📏 విస్తీర్ణం: ${p.area}\n💰 ధర: *${formatRupees(p.price)}*\n🤝 సెటిల్‌మెంట్: ${p.payMode === 'single' ? 'Single Payment' : p.payMode === 'emi' ? 'Bank/Venture EMI' : '1-2-3 Installments'}\n${p.youtubeUrl ? '▶️ AI YouTube వీడియో: ' + p.youtubeUrl + '\n' : ''}\n🔗 పోస్టర్, 5 ఫోటోలు & పూర్తి వివరాలు చూడండి:\n${shareUrl}\n\n📞 సంప్రదించండి: +91 9700924018`;
+    const text = `🏡 *Ai Raj Hub — Verified Property*\n\n📌 *${p.title}*\n📍 లొకేషన్: ${p.loc}\n📏 విస్తీర్ణం: ${p.area}\n🧭 ఫేసింగ్/వాస్తు: ${p.vastu || 'Verified'}\n💰 ధర: *${formatRupees(p.price)}*\n🤝 సెటిల్‌మెంట్: ${p.payMode === 'single' ? 'Single Payment' : p.payMode === 'emi' ? 'Bank/Venture EMI' : '1-2-3 Installments'}\n${p.youtubeUrl ? '▶️ AI YouTube వీడియో: ' + p.youtubeUrl + '\n' : ''}\n🔗 పోస్టర్, 5 ఫోటోలు & పూర్తి వివరాలు చూడండి:\n${shareUrl}\n\n📞 సంప్రదించండి: +91 9700924018`;
 
     try {
       if (navigator.share && navigator.canShare) {
@@ -1523,9 +1667,7 @@
           return;
         }
       }
-    } catch (err) {
-      console.log("Fallback to WhatsApp text share");
-    }
+    } catch (err) { console.log("Fallback to WhatsApp text share"); }
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
@@ -1613,7 +1755,7 @@
         <span style="font-size:17px; font-weight:900; color:var(--royal);">${formatRupees(p.price)}</span>
       </div>
       <h3 style="font-size:15.5px; color:var(--royal); margin-bottom:4px;">${p.title}</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">📍 ${p.loc} • 📏 ${p.area}</p>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">📍 ${p.loc} • 📏 ${p.area} • 🧭 ${p.vastu || 'Verified'}</p>
 
       ${embedUrl ? `
         <div style="margin:10px 0;">
@@ -1663,7 +1805,7 @@
           <span class="doc-status ${scannedDocs[idx] ? 'ok' : ''}">${scannedDocs[idx] ? '✅ Attached' : 'Pending'}</span>
         </div>
         <div class="doc-btns">
-          <button type="button" class="btn-royal btn-sm" onclick="openScanner(${idx})">📷 AI Scan Doc</button>
+          <button type="button" class="btn-royal btn-sm" onclick="openScanner(${idx})">📷 AI Scan & Auto-Fill</button>
           <label class="btn-outline btn-sm" style="cursor:pointer;">
             📁 Upload PDF/Photo
             <input type="file" accept="image/*,.pdf" class="hidden" onchange="directUploadDoc(${idx}, event)" />
@@ -1709,6 +1851,7 @@
     if (e.target.files && e.target.files[0]) {
       scannedDocs[idx] = true;
       renderSellDocs();
+      updateAutoTitleAndPricing();
       showToast("✅ ఫైల్ అప్‌లోడ్ అయింది!");
     }
   }
@@ -1722,14 +1865,16 @@
   }
 
   async function submitSellerForm() {
-    const title = document.getElementById("sellTitle").value.trim();
     const owner = document.getElementById("sellOwner").value.trim();
     const phone = document.getElementById("sellPhone").value.trim();
-    if (!title || !owner || !phone) return showToast("⚠️ దయచేసి టైటిల్, పేరు మరియు ఫోన్ నంబర్ నింపండి!");
+    if (!owner || !phone) return showToast("⚠️ దయచేసి ఓనర్ పేరు మరియు WhatsApp నంబర్ నింపండి!");
 
+    const loc = document.getElementById("sellLoc").value.trim() || "వరంగల్ / హన్మకొండ";
+    const area = document.getElementById("sellArea").value.trim() || "200 గజాలు";
+    const title = document.getElementById("sellTitle").value.trim() || `${loc} — ${area} ప్రాపర్టీ`;
     const cat = document.getElementById("sellCat").value;
+    const vastu = document.getElementById("sellVastu").value;
     const payMode = document.getElementById("sellPayMode").value;
-    const area = document.getElementById("sellArea").value || "200 గజాలు";
     const price = Number(document.getElementById("sellPrice").value || 2500000);
     const settleNote = document.getElementById("sellNote").value.trim();
     const yt = document.getElementById("sellYtUrl").value.trim();
@@ -1739,7 +1884,7 @@
     let poster = "";
     const posterFile = document.getElementById("sellPosterFile").files[0];
     if (posterFile) poster = await compressImageFile(posterFile, 720, 0.72);
-    if (!poster) poster = makePropSvg(title, `${area} • Pending Admin Poster`, "#0B1D3A", "#16315C", "🏡");
+    if (!poster) poster = makePropSvg(title, `${loc} • ${area}`, "#0B1D3A", "#16315C", "🏡");
 
     let photos = [];
     const photoFiles = Array.from(document.getElementById("sellPhotosFiles").files || []).slice(0, 5);
@@ -1751,7 +1896,7 @@
 
     pendingSubmissions.unshift({
       id: "PEND-" + Math.floor(100 + Math.random() * 900),
-      title, cat, loc: "వరంగల్ / హన్మకొండ", area, price, payMode, settleNote,
+      title, cat, loc, area, vastu, price, payMode, settleNote,
       owner, phone, poster, photos,
       realVideos: realVidUrl ? [realVidUrl] : [],
       youtubeUrl: yt,
@@ -1767,7 +1912,7 @@
     document.getElementById("mouClientPhone").value = phone;
     document.getElementById("mouAmount").value = selectedPkg.price;
 
-    const msg = `నమస్కారం Ai Raj Hub!\nకొత్త ప్రాపర్టీ అప్రూవల్ కోసం పంపబడింది:\n• ప్రాపర్టీ: ${title}\n• విస్తీర్ణం: ${area} | ధర: ₹${price}\n• AI Readiness Score: ${aiScore}/100\n• ఫోటోలు: ${photos.length} | Docs: ${docsCount}/5\n• ఓనర్: ${owner} (${phone})`;
+    const msg = `నమస్కారం Ai Raj Hub!\nకొత్త ప్రాపర్టీ అప్రూవల్ కోసం పంపబడింది:\n• ప్రాపర్టీ: ${title}\n• లొకేషన్: ${loc} | విస్తీర్ణం: ${area}\n• ఫేసింగ్/వాస్తు: ${vastu}\n• ధర: ₹${price}\n• AI Readiness Score: ${aiScore}/100\n• ఫోటోలు: ${photos.length} | Docs: ${docsCount}/5\n• ఓనర్: ${owner} (${phone})`;
     openWhatsApp(msg);
     showToast("✅ అడ్మిన్ అప్రూవల్ కోసం పంపబడింది!");
     switchTab("mou");
@@ -1877,7 +2022,6 @@
     document.getElementById("admPinInput").value = config.pin || "1988";
     document.getElementById("admTickerInput").value = config.ticker || "";
 
-    // Pending Approvals List
     document.getElementById("pendingListContainer").innerHTML = pendingSubmissions.length ? pendingSubmissions.map((item, idx) => `
       <div class="box-card" style="border-color:var(--gold); background:#FFFDF7;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
@@ -1886,7 +2030,7 @@
         </div>
         <div class="doc-name" style="font-size:14px;">${item.title}</div>
         <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
-          👤 ${item.owner} (${item.phone}) • 📏 ${item.area} • 💰 ${formatRupees(item.price)} • Docs: ${item.docsCount}/5 • Photos: ${(item.photos||[]).length}
+          👤 ${item.owner} (${item.phone}) • 📍 ${item.loc} • 📏 ${item.area} • 💰 ${formatRupees(item.price)} • Docs: ${item.docsCount}/5
         </div>
         <div class="form-group">
           <label class="form-label">మీరు డిజైన్ చేసిన 4K పోస్టర్ జత చేయండి (Optional):</label>
@@ -1903,7 +2047,6 @@
       </div>
     `).join("") : `<div class="box-card" style="text-align:center; color:var(--muted);">ప్రస్తుతం అప్రూవల్ కోసం పెండింగ్ ప్రాపర్టీలు లేవు.</div>`;
 
-    // Active Live Properties List
     document.getElementById("adminPropList").innerHTML = properties.map((p, i) => `
       <div class="doc-item">
         <div class="doc-top">
@@ -1926,9 +2069,7 @@
     const item = pendingSubmissions[idx];
     if (!item) return;
     const customPosterFile = document.getElementById(`pendPoster_${idx}`).files[0];
-    if (customPosterFile) {
-      item.poster = await compressImageFile(customPosterFile, 720, 0.75);
-    }
+    if (customPosterFile) item.poster = await compressImageFile(customPosterFile, 720, 0.75);
     const ytLink = document.getElementById(`pendYt_${idx}`).value.trim();
     if (ytLink) item.youtubeUrl = ytLink;
 
@@ -1956,6 +2097,7 @@
     const cat = document.getElementById("newPropCat").value;
     const loc = document.getElementById("newPropLoc").value.trim() || "వరంగల్";
     const area = document.getElementById("newPropArea").value.trim() || "200 గజాలు";
+    const vastu = document.getElementById("newPropVastu").value;
     const price = Number(document.getElementById("newPropPrice").value || 2500000);
     const payMode = document.getElementById("newPropPayMode").value;
     const settleNote = document.getElementById("newPropNote").value.trim();
@@ -1985,7 +2127,7 @@
 
     properties.unshift({
       id: "P" + Math.floor(200 + Math.random() * 800),
-      title, cat, loc, area, price, payMode, settleNote,
+      title, cat, loc, area, vastu, price, payMode, settleNote,
       poster, photos, realVideos, youtubeUrl
     });
 
@@ -2036,7 +2178,7 @@
   function saveGeminiKey() {
     config.geminiApiKey = document.getElementById("geminiApiKeyInput").value.trim();
     saveState();
-    showToast("🤖 Gemini AI Document Reader Key సేవ్ అయింది!");
+    showToast("🤖 Gemini AI Key సేవ్ అయింది!");
   }
 
   function saveEasebuzz() {
